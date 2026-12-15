@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
 
-# Sitemap location
-Sitemap: https://kodex.lk/sitemap.xml
+# Design drafts and old versions — keep duplicates of the homepage out of search
+Disallow: /old-versions/
+Disallow: /index-dark.html
+Disallow: /navy-exploration.html
 
-# Block common crawler junk
-Disallow: /uploads/*.svg$
+Sitemap: https://kodex.lk/sitemap.xml
