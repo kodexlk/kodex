@@ -1,4 +1,4 @@
-// Kodex working tools: till (four businesses), fuel check, part finder, gym check-in and renewals,
+// Kodex working tools: till (four businesses), fuel check, FleetX samples, part finder, gym check-in and renewals,
 // salary slip, tax invoice, evening count, fleet cost, empties.
 // Each renders into an element with data-tool="name". All shop data is sample data.
 {
@@ -107,11 +107,67 @@
     const rows = [['Lorry 1', 236, 30, 7.8], ['Lorry 2', 198, 38, 7.6], ['Van 3', 142, 13, 11]], PRICE = 300;
     const draw = () => {
       const over = rows.map(r => r[2] - r[1] / r[3]), bad = rows.map((r, i) => [r[0], over[i]]).filter(x => x[1] > 3);
-      el.innerHTML = `<div class="tool-card"><strong class="th">Today's fuel check</strong><p>Tap to change the litres at the pump.</p><table><thead><tr><th>Vehicle</th><th class="wide">Km today</th><th>Litres</th><th>Km a litre</th><th>Normal</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${r[0]}</td><td class="wide">${r[1]}</td><td><span class="step-btns"><button type="button" data-i="${i}" data-d="-1" aria-label="${r[0]}, one litre less">−</button><output>${r[2]}</output><button type="button" data-i="${i}" data-d="1" aria-label="${r[0]}, one litre more">+</button></span></td><td class="${over[i] > 3 ? 'bad' : 'ok'}">${(r[1] / r[2]).toFixed(1)}</td><td>${r[3].toFixed(1)}</td></tr>`).join('')}</tbody></table><p class="verdict">${bad.length ? bad.map(b => `<b>${b[0]} used ${n0(b[1])} litres too many.</b> That is ${rs(Math.round(b[1]) * PRICE)} today.`).join(' ') : '<b>Every vehicle is normal today.</b>'}</p></div>`;
+      el.innerHTML = `<div class="tool-card"><strong class="th">Today's fuel check</strong><p>Tap to change the litres at the pump.</p><table><thead><tr><th>Vehicle</th><th class="wide">Km today</th><th>Litres</th><th>Km a litre</th><th>Rated</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${r[0]}</td><td class="wide">${r[1]}</td><td><span class="step-btns"><button type="button" data-i="${i}" data-d="-1" aria-label="${r[0]}, one litre less">−</button><output>${r[2]}</output><button type="button" data-i="${i}" data-d="1" aria-label="${r[0]}, one litre more">+</button></span></td><td class="${over[i] > 3 ? 'bad' : 'ok'}">${(r[1] / r[2]).toFixed(1)}</td><td>${r[3].toFixed(1)}</td></tr>`).join('')}</tbody></table><p class="verdict">${bad.length ? bad.map(b => `<b>${b[0]} used ${n0(b[1])} litres too many.</b> That is ${rs(Math.round(b[1]) * PRICE)} to check today.`).join(' ') : '<b>Every fill matches the rated figure.</b>'}</p></div>`;
     };
     el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const { i, d } = b.dataset; rows[i][2] = Math.max(1, rows[i][2] + +d); draw(); $(`button[data-i="${i}"][data-d="${d}"]`, el).focus({ preventScroll: true }); });
     draw();
   };
+
+  /* ── FleetX: eight fleet problems, each with a small working sample ── */
+  const sample = (t, p, body, v, stop) => `<div class="tool-card"><strong class="th">${t}</strong><p>${p}</p>${body}<div class="verdict${stop ? ' stop' : ''}" role="status">${v}</div></div>`;
+  // Redraw after a tap and put focus back on the same control.
+  const tap = (el, draw, act) => { el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; act(k); draw(); ($(`[data-k="${k}"]`, el) || $('button', el))?.focus({ preventScroll: true }); }); draw(); };
+
+  tools.odo = el => {
+    const o = [['148,456', 'An ordinary day', '+ 236 km'], ['184,456', 'Two digits swapped', '+ 36,236 km'], ['12', 'Meter was replaced', '+ 12 km']]; let at = 1;
+    const say = ['<b>Saved.</b> 236 km since yesterday, which is normal for this lorry.', '<b>Please check this reading.</b> 36,236 km in one day is not possible. Did you mean 148,456?', '<b>New meter noted.</b> The lorry has still done 148,232 km in its life, so services and costs stay correct.'];
+    tap(el, () => el.innerHTML = sample('Odometer, Lorry 1', 'Tap what the driver typed this evening.', `<div class="picks">${o.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${i === at}"><b>${x[0]}</b><span>${x[1]}</span></button>`).join('')}</div><table><thead><tr><th>Day</th><th>Reading</th><th>Change</th></tr></thead><tbody><tr><td>Monday</td><td>147,991</td><td>+ 214 km</td></tr><tr><td>Tuesday</td><td>148,220</td><td>+ 229 km</td></tr><tr><td><b>Today</b></td><td><b>${o[at][0]}</b></td><td class="${at === 1 ? 'bad' : 'ok'}">${o[at][2]}</td></tr></tbody></table>`, say[at], at === 1), k => at = +k);
+  };
+
+  tools.job = el => {
+    const p = [['Brake lining', 'Your store', 12500], ['Grease', 'Your store', 900], ['Fitting labour', 'Outside garage', 4000], ['Drum skimming', 'Outside garage', 3500]], on = new Set([0, 1, 2]), before = 186400;
+    const sum = w => p.reduce((a, x, i) => a + (on.has(i) && x[1] === w ? x[2] : 0), 0);
+    tap(el, () => { const a = sum('Your store'), b = sum('Outside garage'); el.innerHTML = sample('Repair job 318, Lorry 2', 'Tap to add or remove work from this visit.', `<div class="picks">${p.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${on.has(i)}"><b>${x[0]}</b><span>${x[1]}, ${n0(x[2])}</span></button>`).join('')}</div><table><tbody><tr><td>Parts from your store</td><td>${n0(a)}</td></tr><tr><td>Outside service bills</td><td>${n0(b)}</td></tr><tr><td><b>This repair job</b></td><td><b>${rs(a + b)}</b></td></tr></tbody></table>`, `<b>Lorry 2 has cost ${rs(before + a + b)} in repairs this year.</b> Every job is behind that number.`); }, k => on.has(+k) ? on.delete(+k) : on.add(+k));
+  };
+
+  tools.service = el => {
+    const r = [['Van 3', 5000, 62140, 62000], ['Bus 4', 10000, 209870, 210000], ['Lorry 1', 5000, 148456, 151200]]; let done = '';
+    tap(el, () => { const late = r.filter(x => x[2] > x[3]); el.innerHTML = sample('Services', 'Tap to close a service once it is done.', `<table><thead><tr><th>Vehicle</th><th class="wide">Every</th><th>Now at</th><th>Due at</th><th>Service</th></tr></thead><tbody>${r.map((x, i) => `<tr><td>${x[0]}</td><td class="wide">${n0(x[1])} km</td><td>${n0(x[2])}</td><td class="${x[2] > x[3] ? 'bad' : ''}">${n0(x[3])}</td><td>${x[3] - x[2] < 1000 ? `<button type="button" class="send" data-k="${i}" aria-label="Close the service for ${x[0]}">Close</button>` : '<span class="ok">Set</span>'}</td></tr>`).join('')}</tbody></table>`, done || `<b>${late[0][0]} is ${n0(late[0][2] - late[0][3])} km late.</b> The interval comes from the vehicle model.`); }, k => { const x = r[k]; x[3] = x[2] + x[1]; done = `<b>Closed.</b> The next service for ${x[0]} is set for ${n0(x[3])} km.`; });
+  };
+
+  tools.papers = el => {
+    const r = [['Lorry 1', 'Revenue licence', 9], ['Bus 4', 'Insurance', 24], ['Van 3', 'Insurance', 61], ['Lorry 2', 'Revenue licence', 118]]; let done = '';
+    tap(el, () => el.innerHTML = sample('What is due next', 'Tap to record a renewal.', `<table><thead><tr><th>Vehicle</th><th>Document</th><th>Days left</th><th>Renewal</th></tr></thead><tbody>${r.map((x, i) => `<tr><td>${x[0]}</td><td>${x[1]}</td><td class="${x[2] < 14 ? 'bad' : ''}">${x[2]}</td><td>${x[2] < 100 ? `<button type="button" class="send" data-k="${i}" aria-label="Renew ${x[1].toLowerCase()} for ${x[0]}">Renew</button>` : '<span class="ok">Fine</span>'}</td></tr>`).join('')}</tbody></table>`, done || '<b>Lorry 1 has nine days left.</b> Sort it out before it is stopped on the road.'), k => { const x = r[k]; x[2] += 365; done = `<b>${x[0]} is covered for another year.</b> The old ${x[1].toLowerCase()} stays in its history.`; });
+  };
+
+  tools.tyres = el => {
+    const y = [['Front left', 'TY-0412', 31200, 68000, 0, 24, 21], ['Front right', 'TY-0413', 31200, 68000, 0, 24, 73], ['Rear left outer', 'TY-0288', 74800, 91000, 1, 68, 9], ['Rear left inner', 'TY-0291', 74800, 91000, 1, 68, 27], ['Rear right inner', 'TY-0455', 9400, 68000, 0, 68, 67], ['Rear right outer', 'TY-0302', 88100, 114000, 2, 68, 85]]; let at = 2;
+    tap(el, () => { const x = y[at]; el.innerHTML = sample('Tyres on Lorry 2', 'Tap a tyre.', `<div class="rig"><div class="rig-map"><svg viewBox="0 0 200 330" aria-hidden="true"><path d="M52 26Q56 10 100 10T148 26V92H52Z" fill="#eda63b"/><path d="M60 34Q100 22 140 34L136 54H64Z" fill="#0d3a4c"/><path d="M92 92h16v14H92z" fill="#142433"/><path d="M42 104H158V320H42Z" fill="#f6f3ea" stroke="#c9d6dc" stroke-width="3"/><path d="M42 142H158M42 180H158M42 218H158M42 256H158" stroke="#dfe6e9" stroke-width="3"/></svg>${y.map((t, i) => `<button type="button" data-k="${i}" aria-pressed="${i === at}" aria-label="${t[0]}" style="top:${t[5]}%;left:${t[6]}%"></button>`).join('')}</div><table><tbody><tr><td>Position</td><td><b>${x[0]}</b></td></tr><tr><td>Serial</td><td>${x[1]}</td></tr><tr><td>Has done</td><td>${n0(x[2])} km</td></tr><tr><td>Has cost</td><td>${rs(x[3])}</td></tr><tr><td>Retreads</td><td>${x[4] || 'None'}</td></tr></tbody></table></div>`, x[2] < 10000 ? `<b>${x[1]} was fitted recently.</b> If this serial turns up on another vehicle, you will know.` : `<b>Rs. ${n2(x[3] / x[2])} a kilometre so far.</b> Compare it before you buy the next one.`); }, k => at = +k);
+  };
+
+  tools.tripbill = el => {
+    el.innerHTML = sample('Trip 1207, Colombo to Kandy', 'Choose a customer and move the diesel price.', '<div class="ctrl two"><label class="field" for="tbc">Customer<select id="tbc"><option value="1">Sample Mills, fuel-linked</option><option value="0">Sample Stores, fixed</option></select></label><label class="field" for="tbp"><span>Diesel, <output></output> a litre</span><input type="range" id="tbp" min="240" max="400" step="5" value="320"></label></div><table></table>', '');
+    const draw = () => {
+      const link = $('#tbc', el).value === '1', p = +$('#tbp', el).value, base = link ? 28000 : 27500, add = link ? Math.round(base * .4 * (p - 300) / 300) : 0;
+      $('output', el).textContent = rs(p);
+      $('table', el).innerHTML = `<tbody><tr><td>${link ? 'Agreed rate, diesel at Rs. 300' : 'Agreed rate for this route'}</td><td>${n0(base)}</td></tr>${link ? `<tr><td>Fuel price change</td><td>${add < 0 ? '− ' : ''}${n0(Math.abs(add))}</td></tr>` : ''}<tr><td><b>Sales order</b></td><td><b>${rs(base + add)}</b></td></tr></tbody>`;
+      $('.verdict', el).innerHTML = link ? '<b>The order follows the fuel price.</b> 40% of this sample rate moves with diesel.' : '<b>This customer pays a fixed rate.</b> FleetX remembers who is on which.';
+    };
+    el.addEventListener('input', draw); draw();
+  };
+
+  tools.handover = el => {
+    const c = [['Lights and horn', 1], ['Tyres and jack', 1], ['Left door', 0], ['Seats and floor', 1]], who = ['Ruwan', 'Nuwan'], sig = [true, false];
+    tap(el, () => { const bad = c.filter(x => !x[1]).map(x => x[0].toLowerCase()); el.innerHTML = sample('Handover, Bus 4', 'Tap to mark damage, then sign for both drivers.', `<div class="picks">${c.map((x, i) => `<button type="button" data-k="${i}" aria-pressed="${!x[1]}"><b>${x[0]}</b><span class="${x[1] ? 'ok' : 'bad'}">${x[1] ? 'Good' : 'Damaged'}</span></button>`).join('')}</div><div class="signs">${who.map((w, i) => `<button type="button" data-k="s${i}" aria-pressed="${sig[i]}"><span>${i ? 'Taking over' : 'Handing over'}</span>${sig[i] ? `<i>${w}</i>` : `<b>${w}, sign here</b>`}</button>`).join('')}</div>`, sig[0] && sig[1] ? `<b>Nuwan has Bus 4 from 5.40 am.</b> ${bad.length ? 'Both drivers agree the damage was there before: ' + bad.join(', ') + '.' : 'Both drivers agree it left in good condition.'}` : '<b>Waiting for a signature.</b> The bus is still in the other driver’s name.'); }, k => { if (k[0] === 's') sig[k[1]] = !sig[k[1]]; else { c[k][1] ^= 1; sig[0] = sig[1] = false; } });
+  };
+
+  // The list of problems: one open at a time.
+  for (const box of $$('.probs')) box.addEventListener('click', e => {
+    const b = e.target.closest('h3 button'); if (!b) return;
+    const y = b.getBoundingClientRect().top;
+    $$('.prob', box).forEach(p => { const on = p.contains(b); p.classList.toggle('on', on); $('h3 button', p).setAttribute('aria-expanded', on); });
+    scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });   // keep the tapped line where the thumb is
+  });
 
   /* ── Part finder: vehicle + part → stock in every branch, and what else fits ── */
   tools.finder = el => {
@@ -218,7 +274,7 @@
       $('.odo b', el).textContent = km ? 'Rs. ' + n2(tot / km) : 'Rs. –';
       $('.stack-bar', el).innerHTML = Object.entries(c).map(([k, v]) => `<i style="flex-basis:${tot ? v / tot * 100 : 0}%;background:${col[k]}"></i>`).join('');
       $('.keyline', el).innerHTML = Object.entries(c).map(([k, v]) => `<span><i style="background:${col[k]}"></i>${k} ${tot ? Math.round(v / tot * 100) : 0}%</span>`).join('');
-      $('.verdict', el).innerHTML = km && g('l') ? `<b>${(km / g('l')).toFixed(1)} km a litre.</b> The system works this out at every fill-up and warns you when it drops.` : 'Enter distance and fuel to see km per litre.';
+      $('.verdict', el).innerHTML = km && g('l') ? `<b>${(km / g('l')).toFixed(1)} km a litre.</b> The system works this out at every fill and flags it when it drops.` : 'Enter distance and fuel to see km per litre.';
     };
     el.addEventListener('input', draw); draw();
   };

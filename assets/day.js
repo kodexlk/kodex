@@ -33,17 +33,17 @@
           [20, 'Shutters down', 'The count says four kimbula banis are missing. You know tonight, not next month.']]
       },
       fleet: {
-        settle: 8.9, link: ['fleet-management-sri-lanka.html', 'Fleet management'],
+        settle: 8.9, link: ['fleet-management-sri-lanka.html', 'FleetX by Kodex'],
         open: t => span(t, 5, 5.6, 20.6, 21.3), crowd: t => span(t, 5.4, 6, 19.8, 20.6),
         move: t => [t < 12 ? ease(t, 5.8, 7.2) * 1500 : (1 - ease(t, 16.4, 18.2)) * -1500, t < 13 ? ease(t, 9.6, 11.2) * 900 : (1 - ease(t, 17.6, 19.4)) * -1700, come(t, 7.4, 8.6, 10.2, 11.8, -900, 1900)],
         figure: ['Driven today', t => Math.round(1284 * (ease(t, 5.8, 12) * .5 + ease(t, 12, 19) * .5)).toLocaleString('en-LK') + ' km', 'Sample fleet'],
         events: [
-          [4.5, 'Before the road', 'One revenue licence runs out in nine days. The reminder is already on your phone.'],
-          [5.8, 'Lorries check out', 'Each driver logs the odometer and the trip from their own phone.'],
-          [8, 'A van fills up', '40 litres, logged at the pump. 11 km a litre, which is normal for this van.'],
-          [12, 'One lorry is too thirsty', 'Lorry 2 did 5.2 km a litre today. It normally does 7.6, so you get an alert.'],
-          [14.5, 'A service is due', '5,000 km since the last oil change. The lorry is booked into the bay.'],
-          [17, 'Everyone comes back', 'Every trip has its kilometres, fuel, driver and cost.'],
+          [4.5, 'Before the road', 'One revenue licence runs out in nine days. It is at the top of your renewals list.'],
+          [5.8, 'Lorries check out', 'Both drivers sign the handover, and the odometer reading is checked.'],
+          [8, 'A van fills up', '40 litres, logged at the pump. 11 km a litre, which matches its rated figure.'],
+          [12, 'One lorry is too thirsty', 'Lorry 2 did 5.2 km a litre today. Its rated figure is 7.6, so the fill is flagged for you to check.'],
+          [14.5, 'A service is due', '5,000 km since the last one. When this one is closed, FleetX sets the next.'],
+          [17, 'Everyone comes back', 'Each trip becomes a sales order at that customer’s own rate.'],
           [20, 'Gates closed', 'You know what each vehicle cost per km today, and it is already in the accounts.']]
       },
       parts: {
@@ -124,6 +124,8 @@
       };
       home.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) show(b.dataset.go); });
       show(new URLSearchParams(location.search).get('for') || 'bakery', true);
+      // Links such as ?for=fleet#contact: the page length changed above, so go to the target again.
+      if (location.search && location.hash) { const go = () => { try { document.querySelector(location.hash)?.scrollIntoView({ behavior: 'instant' }); } catch { /* not an id */ } }; addEventListener('load', () => { go(); setTimeout(go, 120); }); }
       new IntersectionObserver(([e]) => document.body.classList.toggle('in-biz', e.isIntersecting), { rootMargin: '0px 0px -60px' }).observe(home);
     } else begin(6500);
     const io = new IntersectionObserver(([e]) => { document.body.classList.toggle('at-day', e.isIntersecting); if (!e.isIntersecting && raf) stop(); }); io.observe(el);
