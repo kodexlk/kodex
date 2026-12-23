@@ -33,735 +33,366 @@
 
     <link rel="icon" type="image/x-icon" href="uploads/kodex_favicon.ico">
     <link rel="apple-touch-icon" href="uploads/kodex_logo_web.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script>document.documentElement.className+=' js'</script>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap"></noscript>
+    <link rel="preload" href="assets/fonts/yaldevi-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
-
     <style>
-        /* ── HOME-SPECIFIC ── */
-        .hero { padding:90px 24px 70px; max-width:1100px; margin:0 auto; display:grid; gap:60px; align-items:center; }
-        @media(min-width:900px){ .hero { grid-template-columns:1.1fr 1fr; padding:110px 24px 90px; } }
-        .hero-eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:.75rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-bottom:24px; }
-        .hero-eyebrow .dot { width:6px; height:6px; border-radius:50%; background:var(--aqua); animation:blink 2.4s ease-in-out infinite; }
-        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.3;} }
-        .hero h1 { font-size:clamp(2.2rem,4.6vw,3.3rem); font-weight:700; line-height:1.1; letter-spacing:-.03em; color:var(--ink); margin-bottom:20px; }
-        .hero h1 em { font-style:normal; color:var(--aqua-h); }
-        .hero-sub { font-size:1.02rem; color:var(--muted); line-height:1.75; max-width:470px; margin-bottom:34px; text-wrap:pretty; }
-        .hero-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-        .hero-trust { display:flex; flex-wrap:wrap; gap:8px 22px; margin-top:34px; }
-        .hero-trust span { display:inline-flex; align-items:center; gap:7px; font-size:.78rem; font-weight:500; color:var(--muted); }
-        .hero-trust svg { color:var(--aqua-d); flex-shrink:0; }
-
-        .hero-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; box-shadow:0 4px 24px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.04); animation:floatY 5s ease-in-out infinite; }
-        @keyframes floatY { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
-        .hero-card-top { display:flex; align-items:center; gap:8px; margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--line); }
-        .hc-dot { width:10px; height:10px; border-radius:50%; }
-        .hc-label { font-size:.75rem; font-weight:700; color:var(--muted); margin-left:4px; letter-spacing:.04em; }
-        .hero-stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:14px; }
-        .hero-stat-box { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px 10px; text-align:center; }
-        .hsb-val { font-size:1.15rem; font-weight:700; color:var(--ink); letter-spacing:-.02em; }
-        .hsb-val.green { color:var(--aqua-t); }
-        .hsb-lbl { font-size:.65rem; color:var(--faint); font-weight:500; margin-top:2px; text-transform:uppercase; letter-spacing:.05em; }
-        .hero-mini-chart { background:var(--soft); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:14px; }
-        .hmc-label { font-size:.68rem; font-weight:600; color:var(--muted); margin-bottom:8px; }
-        .hmc-bars { display:flex; align-items:flex-end; gap:4px; height:48px; }
-        .hmc-bar { flex:1; border-radius:3px 3px 0 0; }
-        .hero-table { border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-        .hero-row { display:flex; align-items:center; gap:10px; padding:8px 12px; border-bottom:1px solid var(--line); font-size:.75rem; }
-        .hero-row:last-child { border-bottom:none; }
-        .hr-ava { width:22px; height:22px; border-radius:50%; flex-shrink:0; }
-        .hr-name { flex:1; font-weight:500; color:var(--ink2); }
-        .hr-tag { font-size:.65rem; font-weight:700; padding:2px 8px; border-radius:100px; }
-        .tag-green { background:rgba(35,211,173,.12); color:var(--aqua-t); }
-        .tag-amber { background:rgba(245,158,11,.1); color:#b45309; }
-
-        /* services */
-        .svc-grid { display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-        @media(min-width:600px){ .svc-grid { grid-template-columns:repeat(2,1fr); } }
-        .svc-card { background:#fff; padding:40px 32px; transition:background .2s; display:flex; flex-direction:column; }
-        .svc-card:hover { background:var(--soft); }
-        .svc-num { font-size:.72rem; font-weight:700; letter-spacing:.1em; color:var(--faint); text-transform:uppercase; margin-bottom:20px; }
-        .svc-icon { width:40px; height:40px; border-radius:10px; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; margin-bottom:20px; background:var(--soft); }
-        .svc-card h3 { font-size:1.15rem; font-weight:700; color:var(--ink); margin-bottom:10px; letter-spacing:-.01em; }
-        .svc-card p { font-size:.875rem; color:var(--muted); line-height:1.7; margin-bottom:20px; flex:1; }
-        .svc-link { font-size:.825rem; font-weight:600; color:var(--ink); display:inline-flex; align-items:center; gap:6px; transition:gap .2s, color .2s; }
-        .svc-link:hover { color:var(--aqua-d); gap:10px; }
-
-        /* tech stack strip */
-        .stack-strip { border:1px solid var(--line); border-radius:16px; padding:36px 32px; display:grid; gap:28px; background:var(--soft); }
-        @media(min-width:860px){ .stack-strip { grid-template-columns:1fr 1.4fr; align-items:center; } }
-        .stack-pills { display:flex; flex-wrap:wrap; gap:10px; }
-        .stack-pill { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1px solid var(--line); border-radius:100px; padding:9px 18px; font-size:.84rem; font-weight:600; color:var(--ink2); }
-        .stack-pill .sp-dot { width:7px; height:7px; border-radius:50%; background:var(--aqua); }
-
-        /* clients */
-        .clients { padding:52px 0; overflow:hidden; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-        .clients-inner { max-width:1100px; margin:0 auto; padding:0 24px; }
-        .clients-label { text-align:center; font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--faint); margin-bottom:32px; }
-        .clients-track-wrap { overflow:hidden; position:relative; }
-        .clients-track-wrap::before, .clients-track-wrap::after { content:''; position:absolute; top:0; bottom:0; width:80px; z-index:2; pointer-events:none; }
-        .clients-track-wrap::before { left:0; background:linear-gradient(to right,var(--bg),transparent); }
-        .clients-track-wrap::after { right:0; background:linear-gradient(to left,var(--bg),transparent); }
-        .clients-track { display:flex; gap:56px; align-items:center; width:max-content; animation:scroll-logos 28s linear infinite; }
-        .clients-track:hover { animation-play-state:paused; }
-        @keyframes scroll-logos { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
-        .client-logo { display:flex; align-items:center; gap:8px; font-size:.9rem; font-weight:600; color:var(--muted); white-space:nowrap; letter-spacing:-.01em; user-select:none; }
-        .client-logo svg { flex-shrink:0; opacity:.5; }
-
-        /* steps */
-        .steps { display:grid; grid-template-columns:1fr; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; counter-reset:step; }
-        @media(min-width:760px){ .steps { grid-template-columns:repeat(4,1fr); } }
-        .step { background:#fff; padding:28px 24px; }
-        .step .st-num { font-size:1.6rem; font-weight:800; color:var(--aqua); letter-spacing:-.03em; margin-bottom:12px; }
-        .step h3 { font-size:.95rem; font-weight:700; color:var(--ink); margin-bottom:6px; }
-        .step p { font-size:.8rem; color:var(--muted); line-height:1.65; }
+        .hero{background:var(--navy);color:#fff;padding:clamp(36px,4.5vw,64px) var(--gut) clamp(48px,5vw,72px);display:grid;gap:44px 64px}
+        .hero h1{font-size:clamp(2.6rem,5.3vw,4.5rem);line-height:1.02;letter-spacing:-.025em}
+        .hero-sub{font-size:1.1875rem;color:var(--soft-on-navy);margin-top:22px;max-width:48ch;text-wrap:pretty}
+        .hero-sub a{color:#fff;text-decoration:underline;text-decoration-color:var(--aqua);text-decoration-thickness:2px;text-underline-offset:3px}
+        .hero .note{margin-top:16px}
+        @media(min-width:1040px){.hero{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:start}.hero .books{grid-column:1/-1}}
+        .clients{padding:clamp(40px,5vw,64px) var(--gut);display:grid;gap:14px}
+        .clients h2{font-size:1.125rem;letter-spacing:0;color:var(--muted);font-weight:500}
+        .docs{display:grid;gap:56px 40px}
+        @media(min-width:900px){.docs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+        .doc{height:300px;overflow:hidden;padding:32px 28px 0;margin-bottom:24px}
+        .doc .paper{padding:20px;min-height:320px;font-size:.95rem;line-height:1.35}
+        .doc h4{font-size:1.15rem;line-height:1.2;font-weight:600}
+        .doc table{margin-top:10px;font-size:.9rem}
+        .doc td,.doc th{padding:6px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:500}
+        .doc td:first-child,.doc th:first-child{text-align:left}
+        .doc th{color:var(--muted)}
+        .docs h3{font-size:1.6rem;margin-bottom:10px}
+        .docs>div>p{color:var(--muted)}
+        .co{display:grid;grid-template-columns:78px minmax(0,1fr) 52px;gap:10px;align-items:center;margin-top:13px}
+        .co i{height:22px;background:var(--navy);display:block}.co.all i{background:var(--aqua)}.co.all{font-weight:600;border-top:2px solid var(--ink);padding-top:13px}
+        .svc{list-style:none}
+        .svc a{display:grid;gap:8px 48px;padding:30px 0;border-top:2px solid var(--navy);transition:background .2s,padding .2s;position:relative}
+        .svc li:last-child a{border-bottom:2px solid var(--navy)}
+        .svc h3{font-size:clamp(1.7rem,3.2vw,2.6rem)}
+        .svc p{color:var(--muted);max-width:60ch}
+        .svc span{font-weight:600;box-shadow:0 2px 0 var(--aqua);justify-self:start}
+        @media(min-width:900px){.svc a{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.svc h3{grid-row:span 2}.svc a:hover{background:var(--aqua);padding-inline:24px}.svc a:hover p{color:var(--deep)}.svc a:hover span{box-shadow:0 2px 0 var(--deep)}}
+        .product{margin-top:clamp(56px,7vw,96px)}
+        .ai{display:grid;gap:64px 56px}
+        @media(min-width:900px){.ai{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        .ai h3{font-size:1.6rem;margin:26px 0 10px}.ai>div>p{color:var(--muted);max-width:56ch}
+        .stage{min-height:340px;padding:28px;display:grid;align-content:center;background:var(--crust)}
+        .stage.b{background:var(--navy);color:#fff}
+        .read{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1.15fr);align-items:center;gap:8px}
+        .read .paper{padding:16px 14px;font-size:.92rem;line-height:1.4}
+        .hand{font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;font-style:italic;color:#1d3f8f;transform:rotate(-2.5deg)}
+        .hand p{border-bottom:1px solid #c9d7e6;padding:4px 0}
+        .read svg{justify-self:center}
+        .read h4{font-size:1.05rem;margin-bottom:6px}.read td{padding:5px 0;border-bottom:1px solid var(--line)}
+        .read .tick{color:var(--teal);font-weight:600;margin-top:10px}
+        @media(max-width:520px){.read{grid-template-columns:minmax(0,1fr)}.read>svg{transform:rotate(90deg)}}
+        .ask{background:#fff;color:var(--ink);padding:14px 18px;border-radius:14px 14px 0 14px;justify-self:end;max-width:92%;font-weight:500}
+        .ans{margin-top:22px}.ans>p{font-size:1.25rem;font-weight:500;line-height:1.35;margin-bottom:16px}
+        .ans div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;margin-top:8px}
+        .ans i{font-style:normal;background:rgba(255,255,255,.22);height:32px;display:flex;align-items:center;justify-content:flex-end;padding-right:10px;font-weight:600;white-space:nowrap}
+        .ans div:first-of-type i{background:var(--aqua);color:var(--deep)}
+        .plans{display:grid;gap:48px 0}
+        @media(min-width:900px){.plans{grid-template-columns:repeat(3,minmax(0,1fr))}.plans>*+*{border-left:1px solid var(--line);padding-left:36px}.plans>*{padding-right:36px}}
+        .plans>*{display:flex;flex-direction:column}
+        .plans h3{font-size:1.6rem}.plans>*>p{color:var(--muted)}
+        .plans .price{font-size:clamp(2.6rem,4.6vw,3.7rem);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--ink);margin:26px 0 8px}
+        .plans .price small{font-size:1.1rem;letter-spacing:0;font-weight:500;color:var(--muted)}
+        .plans ul{margin:22px 0 28px}.plans li{list-style:none}
+        .plans .btn-dark,.plans .btn-line{margin-top:auto;align-self:flex-start}
+        .where{display:grid;gap:0 56px;margin-top:8px}
+        .where a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:24px 0;border-top:1px solid var(--rule)}
+        .where a:last-child{border-bottom:1px solid var(--rule)}
+        .where strong{font-size:1.7rem;font-weight:600;line-height:1.1}.where span{color:var(--soft-on-navy);grid-row:2}
+        .where svg{grid-row:1/3;grid-column:2;color:var(--aqua)}
     </style>
 </head>
 <body>
-
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <header>
     <div class="nav">
-        <a href="index.html" class="nav-logo" aria-label="Kodex — home">
-            <img src="uploads/kodex_logo_web.png" alt="Kodex logo" width="32" height="32" loading="eager" decoding="async">
-            <span class="nav-logo-text">KODEX<span>.</span></span>
-        </a>
-        <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo" aria-label="Kodex home"><img src="uploads/kodex_logo_web.png" alt="" width="34" height="34">Kodex</a>
+        <nav class="nav-links" aria-label="Main">
             <div class="nav-dd">
-                <button type="button" class="nav-dd-btn" aria-expanded="false">Solutions <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                <div class="nav-dd-menu"><a href="erp-software-sri-lanka.html"><strong>ERP Software</strong><span>Inventory, POS, manufacturing</span></a><a href="erpnext-implementation-sri-lanka.html"><strong>ERPNext Implementation</strong><span>Setup, migration, hosting, support</span></a><a href="accounting-software-sri-lanka.html"><strong>Accounting</strong><span>VAT, SSCL, IRD-ready books</span></a><a href="payroll-software-sri-lanka.html"><strong>Payroll</strong><span>EPF/ETF, PAYE, attendance</span></a><a href="fleet-management-sri-lanka.html"><strong>Fleet Management</strong><span>Fuel, maintenance, trips</span></a></div>
+                <button type="button" class="nav-dd-btn" aria-expanded="false">Solutions <svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5"/></svg></button>
+                <div class="nav-dd-menu"><a href="erp-software-sri-lanka.html"><strong>ERP software</strong><span>Inventory, POS, manufacturing</span></a><a href="erpnext-implementation-sri-lanka.html"><strong>ERPNext implementation</strong><span>Setup, migration, support</span></a><a href="accounting-software-sri-lanka.html"><strong>Accounting</strong><span>VAT, SSCL and multi-currency</span></a><a href="payroll-software-sri-lanka.html"><strong>Payroll</strong><span>EPF, ETF and APIT</span></a><a href="fleet-management-sri-lanka.html"><strong>Fleet management</strong><span>Fuel, service and cost per km</span></a></div>
             </div>
             <div class="nav-dd">
-                <button type="button" class="nav-dd-btn" aria-expanded="false">Industries <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                <div class="nav-dd-menu"><a href="https://fitnessx.lk/" target="_blank" rel="noopener"><strong>Gyms &amp; Fitness</strong><span>Fitnessx — gym software ↗</span></a><a href="bakery-restaurant-pos-sri-lanka.html"><strong>Bakery &amp; Restaurant</strong><span>POS, recipes, daily stock</span></a><a href="distribution-erp-sri-lanka.html"><strong>Distribution &amp; Water</strong><span>Routes, van stock, empties</span></a><a href="distribution-erp-sri-lanka.html#multi-company"><strong>Multi-company Groups</strong><span>Separate books, group reports</span></a></div>
+                <button type="button" class="nav-dd-btn" aria-expanded="false">Industries <svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5"/></svg></button>
+                <div class="nav-dd-menu"><a href="https://fitnessx.lk/" target="_blank" rel="noopener"><strong>Gyms and fitness</strong><span>Fitnessx, our gym software</span></a><a href="bakery-restaurant-pos-sri-lanka.html"><strong>Bakeries and restaurants</strong><span>POS and daily reconciliation</span></a><a href="distribution-erp-sri-lanka.html"><strong>Distribution and bottling</strong><span>Routes, van stock, empties</span></a><a href="distribution-erp-sri-lanka.html#multi-company"><strong>Groups of companies</strong><span>One system, separate books</span></a></div>
             </div>
             <a href="#pricing">Pricing</a>
-            <a href="blog.html">Blog</a>
-            <a href="#contact" class="nav-cta">Book a Free Demo</a>
+            <a href="blog.html">Guides</a>
+            <a href="#contact" class="nav-cta">Book a free demo</a>
         </nav>
-        <button class="burger" aria-label="Open menu" onclick="toggleMenu()">
-            <span></span><span></span><span></span>
-        </button>
+        <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
     </div>
-    <nav class="mobile-nav" id="mobileNav">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <p class="mnav-h">Solutions</p>
-        <a href="erp-software-sri-lanka.html" onclick="toggleMenu()">ERP Software</a>
-        <a href="erpnext-implementation-sri-lanka.html" onclick="toggleMenu()">ERPNext Implementation</a>
-        <a href="accounting-software-sri-lanka.html" onclick="toggleMenu()">Accounting</a>
-        <a href="payroll-software-sri-lanka.html" onclick="toggleMenu()">Payroll</a>
-        <a href="fleet-management-sri-lanka.html" onclick="toggleMenu()">Fleet Management</a>
+        <a href="erp-software-sri-lanka.html">ERP software</a>
+        <a href="erpnext-implementation-sri-lanka.html">ERPNext implementation</a>
+        <a href="accounting-software-sri-lanka.html">Accounting</a>
+        <a href="payroll-software-sri-lanka.html">Payroll</a>
+        <a href="fleet-management-sri-lanka.html">Fleet management</a>
         <p class="mnav-h">Industries</p>
-        <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Gyms &amp; Fitness</a>
-        <a href="bakery-restaurant-pos-sri-lanka.html" onclick="toggleMenu()">Bakery &amp; Restaurant</a>
-        <a href="distribution-erp-sri-lanka.html" onclick="toggleMenu()">Distribution &amp; Water</a>
-        <a href="distribution-erp-sri-lanka.html#multi-company" onclick="toggleMenu()">Multi-company Groups</a>
+        <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Gyms and fitness</a>
+        <a href="bakery-restaurant-pos-sri-lanka.html">Bakeries and restaurants</a>
+        <a href="distribution-erp-sri-lanka.html">Distribution and bottling</a>
+        <a href="distribution-erp-sri-lanka.html#multi-company">Groups of companies</a>
         <p class="mnav-h">Company</p>
-        <a href="#pricing" onclick="toggleMenu()">Pricing</a>
-        <a href="blog.html" onclick="toggleMenu()">Blog</a>
-        <a href="#contact" onclick="toggleMenu()">Book a Free Demo</a>
+        <a href="#pricing">Pricing</a>
+        <a href="blog.html">Guides</a>
+        <a href="#contact" class="nav-cta">Book a free demo</a>
     </nav>
 </header>
 
 <main id="main">
 
-<!-- ── HERO ── -->
-<div class="hero">
-    <div class="hero-text reveal">
-        <div class="hero-eyebrow">
-            <span class="dot"></span>
-            ERP &amp; business systems · Sri Lanka
-        </div>
-        <h1>ERP &amp; business systems for <em>Sri Lankan businesses.</em></h1>
-        <p class="hero-sub">Inventory, POS, accounting and payroll — all in one place. Built on <a href="erpnext-implementation-sri-lanka.html" class="inline">ERPNext</a>, the world's leading open-source ERP, and customised for how your business actually runs.</p>
-        <div class="hero-actions">
-            <a href="#contact" class="btn-dark">
-                Book a Free Demo
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
+<div class="hero navy">
+    <div>
+        <h1>The Sri Lankan ERP we run our own businesses on.</h1>
+        <p class="hero-sub">One bill at the counter updates stock, cash, VAT and profit. Inventory, POS, accounting and payroll in one system, built on <a href="erpnext-implementation-sri-lanka.html">ERPNext</a> and set up for Sri Lanka, in Sinhala and English.</p>
+        <div class="btns">
+            <a href="#contact" class="btn-dark">Book a free demo <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
             <a href="https://wa.me/94768611160" target="_blank" rel="noopener" class="btn-line">WhatsApp +94 76 861 1160</a>
         </div>
-        <div class="hero-trust">
-            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>VAT, SSCL &amp; EPF/ETF ready</span>
-            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>No per-user license fees</span>
-            <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Sinhala &amp; English support</span>
-        </div>
+        <p class="note">Try the till. Tap an item, print the bill, and watch the books below. Shop and figures are samples.</p>
     </div>
-
-    <div class="hero-visual reveal reveal-d2">
-        <div class="hero-card">
-            <div class="hero-card-top">
-                <div class="hc-dot" style="background:#ff5f57"></div>
-                <div class="hc-dot" style="background:#febc2e"></div>
-                <div class="hc-dot" style="background:#28c840"></div>
-                <span class="hc-label">BusinessX — Dashboard</span>
-            </div>
-            <div class="hero-stat-row">
-                <div class="hero-stat-box">
-                    <div class="hsb-val">4.2M</div>
-                    <div class="hsb-lbl">Revenue LKR</div>
-                </div>
-                <div class="hero-stat-box">
-                    <div class="hsb-val green">128</div>
-                    <div class="hsb-lbl">Active Orders</div>
-                </div>
-                <div class="hero-stat-box">
-                    <div class="hsb-val">6</div>
-                    <div class="hsb-lbl">Branches</div>
-                </div>
-            </div>
-            <div class="hero-mini-chart">
-                <div class="hmc-label">Monthly Revenue — 2026</div>
-                <div class="hmc-bars">
-                    <div class="hmc-bar" style="height:40%;background:#e5e7eb"></div>
-                    <div class="hmc-bar" style="height:52%;background:#e5e7eb"></div>
-                    <div class="hmc-bar" style="height:44%;background:#e5e7eb"></div>
-                    <div class="hmc-bar" style="height:68%;background:#e5e7eb"></div>
-                    <div class="hmc-bar" style="height:58%;background:#e5e7eb"></div>
-                    <div class="hmc-bar" style="height:80%;background:var(--aqua)"></div>
-                    <div class="hmc-bar" style="height:74%;background:rgba(35,211,173,.4)"></div>
-                    <div class="hmc-bar" style="height:90%;background:rgba(35,211,173,.2)"></div>
-                </div>
-            </div>
-            <div class="hero-table">
-                <div class="hero-row">
-                    <div class="hr-ava" style="background:linear-gradient(135deg,#667eea,#764ba2)"></div>
-                    <span class="hr-name">Sandani Perera</span>
-                    <span class="hr-tag tag-green">+18%</span>
-                </div>
-                <div class="hero-row">
-                    <div class="hr-ava" style="background:linear-gradient(135deg,#f093fb,#f5576c)"></div>
-                    <span class="hr-name">Colombo HQ</span>
-                    <span class="hr-tag tag-amber">+5%</span>
-                </div>
-                <div class="hero-row">
-                    <div class="hr-ava" style="background:linear-gradient(135deg,#4facfe,#00f2fe)"></div>
-                    <span class="hr-name">Kandy Branch</span>
-                    <span class="hr-tag tag-green">+22%</span>
-                </div>
-            </div>
-        </div>
-    </div>
+    <div class="till" data-tool="till"><div class="device"><div class="keys"><button type="button" class="key" data-i="0" aria-label="Add Fish bun, Rs. 120"><svg viewBox="0 0 120 72" aria-hidden="true"><path d="M22 60Q18 54 26 46L54 16Q60 10 66 16L95 46Q102 54 98 60Q92 66 60 66T22 60Z" fill="#c9782a"></path><path d="M26 50L55 19Q60 14 65 19L93 49Q80 58 60 57T26 50Z" fill="#eda63b"></path><path d="M42 40L56 24Q60 20 64 24L70 31Q56 32 42 40Z" fill="#ffd07a"></path><path d="M60 57Q58 40 60 16M60 57Q42 56 26 50M60 57Q78 57 93 49" stroke="#a65c1a" stroke-width="2" fill="none"></path></svg><b>Fish bun</b><span lang="si">මාළු පාන්</span><em>Rs. 120 <i>36 left</i></em></button><button type="button" class="key" data-i="1" aria-label="Add Kimbula banis, Rs. 100"><svg viewBox="0 0 120 72" aria-hidden="true"><path d="M6 50Q14 34 38 30Q62 22 84 32Q106 38 115 52Q104 58 88 58Q60 66 34 60Q16 60 6 50Z" fill="#c9782a"></path><path d="M10 47Q18 34 40 31Q62 24 83 33Q102 38 110 49Q96 52 84 51Q60 57 36 53Q20 54 10 47Z" fill="#eda63b"></path><path d="M30 34Q36 44 32 54M44 30Q52 42 47 56M59 28Q67 41 62 56M74 30Q81 41 76 54M88 35Q93 43 90 51" stroke="#a65c1a" stroke-width="2.4" fill="none"></path><g fill="#fff"><circle cx="38" cy="37" r="1.7"></circle><circle cx="54" cy="36" r="1.7"></circle><circle cx="51" cy="45" r="1.5"></circle><circle cx="69" cy="36" r="1.7"></circle><circle cx="70" cy="46" r="1.5"></circle><circle cx="83" cy="40" r="1.6"></circle><circle cx="24" cy="44" r="1.5"></circle><circle cx="37" cy="48" r="1.4"></circle><circle cx="98" cy="45" r="1.4"></circle></g></svg><b>Kimbula banis</b><span lang="si">කිඹුලා බනිස්</span><em>Rs. 100 <i>25 left</i></em></button><button type="button" class="key" data-i="2" aria-label="Add Seeni sambol bun, Rs. 110"><svg viewBox="0 0 120 72" aria-hidden="true"><ellipse cx="60" cy="48" rx="40" ry="21" fill="#c9782a"></ellipse><path d="M20 46Q22 18 60 17T100 46Q90 57 60 57T20 46Z" fill="#eda63b"></path><path d="M32 34Q42 22 60 22Q50 26 42 36Z" fill="#ffd07a"></path><path d="M43 41Q52 30 62 38T80 36M46 47Q58 40 67 46T82 43M54 34Q62 28 72 32" stroke="#7a2616" stroke-width="3.6" stroke-linecap="round" fill="none"></path></svg><b>Seeni sambol bun</b><span lang="si">සීනි සම්බල් බනිස්</span><em>Rs. 110 <i>31 left</i></em></button><button type="button" class="key" data-i="3" aria-label="Add Fish roll, Rs. 130"><svg viewBox="0 0 120 72" aria-hidden="true"><rect x="18" y="26" width="84" height="32" rx="16" fill="#b5651d"></rect><rect x="18" y="24" width="84" height="26" rx="13" fill="#d98a2b"></rect><path d="M32 30H78" stroke="#f3bd66" stroke-width="5" stroke-linecap="round"></path><g fill="#93501a"><circle cx="38" cy="42" r="2"></circle><circle cx="52" cy="38" r="1.8"></circle><circle cx="64" cy="44" r="2"></circle><circle cx="78" cy="39" r="1.8"></circle><circle cx="90" cy="44" r="1.8"></circle><circle cx="28" cy="38" r="1.6"></circle></g><ellipse cx="97" cy="39" rx="7" ry="13" fill="#f0cf94"></ellipse><path d="M95 33Q100 38 96 45" stroke="#8a3b1c" stroke-width="3" fill="none"></path></svg><b>Fish roll</b><span lang="si">මාළු රෝල්ස්</span><em>Rs. 130 <i>44 left</i></em></button><button type="button" class="key" data-i="4" aria-label="Add Butter cake, Rs. 150"><svg viewBox="0 0 120 72" aria-hidden="true"><path d="M18 36L82 18L102 34V56L36 64L18 54Z" fill="#c9782a"></path><path d="M18 36L36 44V64L18 54Z" fill="#e8b04f"></path><path d="M36 44L102 34V56L36 64Z" fill="#f8d983"></path><path d="M18 36L82 18L102 34L36 44Z" fill="#b5651d"></path><path d="M28 36L80 21L88 27L40 39Z" fill="#cf8436"></path><g fill="#e8b650"><circle cx="52" cy="53" r="1.8"></circle><circle cx="68" cy="47" r="1.6"></circle><circle cx="82" cy="50" r="1.8"></circle><circle cx="92" cy="43" r="1.4"></circle></g></svg><b>Butter cake</b><span lang="si">බටර් කේක්</span><em>Rs. 150 <i>18 left</i></em></button><button type="button" class="key" data-i="5" aria-label="Add Milk tea, Rs. 100"><svg viewBox="0 0 120 72" aria-hidden="true"><ellipse cx="58" cy="62" rx="36" ry="7" fill="#ccd7dd"></ellipse><path d="M84 28Q104 26 101 40T82 50" stroke="#093655" stroke-width="5" fill="none"></path><path d="M30 22H86Q86 52 72 61H44Q30 52 30 22Z" fill="#fff" stroke="#093655" stroke-width="3"></path><ellipse cx="58" cy="23" rx="27" ry="7" fill="#b9733c" stroke="#093655" stroke-width="3"></ellipse><path d="M42 22Q54 18 66 21" stroke="#e0a878" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M33 40Q58 48 83 40" stroke="#1fe3c0" stroke-width="4" fill="none"></path></svg><b>Milk tea</b><span lang="si">කිරි තේ</span><em>Rs. 100 <i></i></em></button></div> <div class="tbar"><b aria-live="polite">Rs. 540</b><button type="button" class="ghost">Clear</button><button type="button" class="print">Print bill</button></div></div><div class="bill paper"><strong class="th">Sample Bakery</strong><p class="c">Bill 418</p><table><tbody><tr><td>2 × Fish bun<small lang="si">මාළු පාන්</small></td><td class="r">240</td></tr><tr><td>1 × Kimbula banis<small lang="si">කිඹුලා බනිස්</small></td><td class="r">100</td></tr><tr><td>2 × Milk tea<small lang="si">කිරි තේ</small></td><td class="r">200</td></tr> <tr class="sum"><td>VAT included</td><td class="r">82.37</td></tr><tr class="big"><td>Total <span lang="si">එකතුව</span></td><td class="r">540</td></tr></tbody></table></div></div>
+    <dl class="books" data-books><div><dt>Flour in the store</dt><dd>41.13 kg</dd><dd>− 170 g, by recipe</dd></div><div><dt>Cash drawer</dt><dd>Rs. 84,890</dd><dd>+ Rs. 540 from this bill</dd></div><div><dt>VAT to pay</dt><dd>Rs. 12,187</dd><dd>+ Rs. 82.37 from this bill</dd></div><div><dt>Gross profit today</dt><dd>Rs. 39,612</dd><dd>+ Rs. 267 from this bill</dd></div></dl>
 </div>
 
-<!-- ── CLIENTS ── -->
-<div class="clients">
-    <div class="clients-inner">
-        <p class="clients-label">Trusted by businesses across Sri Lanka</p>
-        <div class="clients-track-wrap">
-            <div class="clients-track">
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path></svg>Calico</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Wijayarathna Foods</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><path d="M16 8h4l3 5v3h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>Wijayarathna Tours</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"></path><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>Ironhide Fitness</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>OKI International School</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"></path><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"></path></svg>Bun Bun Cafe</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path></svg>Bodypro Fitness</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"></path><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"></path></svg>W Super</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"></path></svg>Calico</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>Wijayarathna Foods</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><path d="M16 8h4l3 5v3h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>Wijayarathna Tours</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"></path><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>Ironhide Fitness</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"></path><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"></path></svg>OKI International School</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"></path><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"></path></svg>Bun Bun Cafe</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"></path></svg>Bodypro Fitness</div>
-                <div class="client-logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"></path><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"></path></svg>W Super</div>
-            </div>
-        </div>
-    </div>
+<div class="clients strip">
+    <h2>Trusted by businesses across Sri Lanka</h2>
+    <ul class="plain-list"><li>Calico</li><li>Wijayarathna Foods</li><li>Wijayarathna Tours</li><li>Ironhide Fitness</li><li>OKI International School</li><li>Bun Bun Cafe</li><li>Bodypro Fitness</li><li>W Super</li></ul>
 </div>
 
-<!-- ── BUSINESSX ── -->
-<section id="businessx" class="section">
-    <div class="section-max">
-        <div class="panel panel-navy reveal">
-            <div class="split">
-                <div>
-                    <p class="s-eyebrow">Our product</p>
-                    <h2 class="s-h2">BusinessX — powered by ERPNext.</h2>
-                    <p class="s-p" style="margin-bottom:28px;">BusinessX is our ready-to-run ERP for Sri Lankan businesses. It takes ERPNext — open-source, used by thousands of companies worldwide — and adds the local setup, print formats, integrations and support you need from day one. No per-user license fees. Your data stays yours.</p>
-                    <div style="display:flex; flex-wrap:wrap; gap:12px;">
-                        <a href="#contact" class="btn-aqua">Book a Free Demo <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-                        <a href="erpnext-implementation-sri-lanka.html" class="btn-line">How we implement ERPNext</a>
-                    </div>
-                </div>
-                <div>
-                    <div class="pill-row">
-                        <span class="pill"><i></i>POS &amp; billing</span>
-                        <span class="pill"><i></i>Inventory &amp; warehousing</span>
-                        <span class="pill"><i></i>Accounting &amp; VAT</span>
-                        <span class="pill"><i></i>Payroll · EPF/ETF</span>
-                        <span class="pill"><i></i>HR &amp; attendance</span>
-                        <span class="pill"><i></i>Purchasing</span>
-                        <span class="pill"><i></i>Manufacturing &amp; recipes</span>
-                        <span class="pill"><i></i>Distribution &amp; routes</span>
-                        <span class="pill"><i></i>CRM</span>
-                        <span class="pill"><i></i>AI invoice import</span>
-                        <span class="pill"><i></i>AI reports</span>
-                    </div>
-                    <p style="font-size:.8rem; margin-top:22px; line-height:1.6;">ERPNext is open-source software by Frappe Technologies, licensed under GPL v3. BusinessX is Kodex's packaged configuration, customisation and support service built on it.</p>
-                </div>
-            </div>
+<section id="industries" class="section" style="padding-top:clamp(24px,3vw,40px)!important">
+    <div class="head">
+        <h2>It has already survived our own Monday mornings.</h2>
+        <p>Every BusinessX module started inside a business we operate ourselves. You get workflows that are already in daily use. The figures shown here are samples.</p>
+    </div>
+    <div class="docs">
+        <div>
+            <div class="doc" style="background:var(--crust)" aria-hidden="true"><div class="paper"><h4>W-Tally, end of day</h4><table><tr><th>Item</th><th>Expected</th><th>Counted</th><th>Diff</th></tr><tr><td>Fish bun</td><td>25</td><td>25</td><td class="ok">0</td></tr><tr><td>Kimbula banis</td><td>15</td><td>11</td><td class="bad">−4</td></tr><tr><td>Fish roll</td><td>19</td><td>19</td><td class="ok">0</td></tr><tr><td>Butter cake</td><td>12</td><td>12</td><td class="ok">0</td></tr><tr><td>Milk bread</td><td>7</td><td>7</td><td class="ok">0</td></tr></table></div></div>
+            <h3>Bakeries and restaurants</h3>
+            <p>Fast touch POS, recipes that deduct ingredients automatically, and W-Tally, our end-of-day reconciliation of opening stock, production, sales and wastage.</p>
+            <a href="bakery-restaurant-pos-sri-lanka.html" class="card-link">Bakery and restaurant ERP <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
+        </div>
+        <div>
+            <div class="doc" style="background:var(--navy)" aria-hidden="true"><div class="paper"><h4>Dispatch note <span lang="si" style="font-weight:400">නිකුත් කිරීමේ පත්‍රිකාව</span></h4><p style="color:var(--muted)">Route: Negombo 2</p><table><tr><th>19 L bottles</th><th>Full</th><th>Empties</th></tr><tr><td>Lake View Hotel</td><td>40</td><td>38</td></tr><tr><td>Sunil Stores</td><td>20</td><td>14</td></tr><tr><td>Green Leaf Office</td><td>10</td><td>10</td></tr><tr><td><b>On the van</b></td><td><b>70</b></td><td><b>62</b></td></tr></table></div></div>
+            <h3>Bottling and distribution</h3>
+            <p>For juice and water bottling plants, manufacturers and distributors: route-wise sales, returnable bottle tracking, half-A4 dispatch notes and customer credit control.</p>
+            <a href="distribution-erp-sri-lanka.html" class="card-link">Distribution ERP <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
+        </div>
+        <div>
+            <div class="doc" style="background:var(--aqua)" aria-hidden="true"><div class="paper"><h4>Group profit, this month</h4><p style="color:var(--muted)">LKR millions</p><div class="co"><span>Foods</span><i style="width:49%"></i><span class="r">1.9</span></div><div class="co"><span>Bottling</span><i style="width:33%"></i><span class="r">1.3</span></div><div class="co"><span>Transport</span><i style="width:18%"></i><span class="r">0.7</span></div><div class="co all"><span>Group</span><i></i><span class="r">3.9</span></div></div></div>
+            <h3>Groups of companies</h3>
+            <p>Separate books, cost centres and permissions per company, with consolidated group reporting for the owners.</p>
+            <a href="distribution-erp-sri-lanka.html#multi-company" class="card-link">Multi-company setup <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
         </div>
     </div>
 </section>
 
-<!-- ── INDUSTRIES ── -->
-<section id="industries" class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:40px;" class="reveal">
-            <p class="s-eyebrow">Industries</p>
-            <h2 class="s-h2">We run our own businesses on this.</h2>
-            <p class="s-p">Every BusinessX module started inside a business we operate ourselves. You get workflows that have already survived a real Monday morning.</p>
-        </div>
-        <div class="card-grid cols-3">
-            <div class="info-card reveal">
-                <span class="tag">Bakery &amp; restaurant</span>
-                <h3>POS and daily stock reconciliation</h3>
-                <p>Fast touch POS, recipes that deduct ingredients automatically, and W-Tally — our end-of-day reconciliation of opening stock, production, sales and wastage.</p>
-                <a href="bakery-restaurant-pos-sri-lanka.html" class="card-link">Bakery &amp; restaurant ERP <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-            </div>
-            <div class="info-card reveal reveal-d1">
-                <span class="tag">Bottling &amp; distribution</span>
-                <h3>Route sales, van stock and empties</h3>
-                <p>For juice and water bottling plants, manufacturers and distributors: route-wise sales, returnable bottle tracking, half-A4 dispatch notes and customer credit control.</p>
-                <a href="distribution-erp-sri-lanka.html" class="card-link">Distribution ERP <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-            </div>
-            <div class="info-card reveal reveal-d2">
-                <span class="tag">Multi-company groups</span>
-                <h3>Several companies, one system</h3>
-                <p>Separate books, cost centres and permissions per company — with consolidated group reporting for the owners.</p>
-                <a href="distribution-erp-sri-lanka.html#multi-company" class="card-link">Multi-company setup <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── SERVICES ── -->
 <section id="services" class="section">
-    <div class="section-max">
-        <div style="text-align:center; max-width:640px; margin:0 auto 56px;" class="reveal">
-            <p class="s-eyebrow">What we build</p>
-            <h2 class="s-h2">Business software, customised<br>to how you actually work.</h2>
-            <p class="s-p" style="margin:0 auto;">Off-the-shelf software forces you to change your processes. We build systems around them — ERP, fleet management, accounting and payroll for SMEs, manufacturers, transport businesses and multi-branch operations across Sri Lanka.</p>
+    <div class="head">
+        <h2>Software that fits how you work, not the other way round.</h2>
+        <p>Off-the-shelf software forces you to change your processes. We build around them, for SMEs, manufacturers, transport businesses and multi-branch operations across Sri Lanka.</p>
+    </div>
+    <ul class="svc">
+        <li><a href="erp-software-sri-lanka.html"><h3>Custom ERP</h3><p>Inventory, sales, procurement, manufacturing and multi-branch operations, built on open-source ERPNext and customised module by module to your workflows. No per-user license fees, ever.</p><span>ERP software in Sri Lanka</span></a></li>
+        <li><a href="accounting-software-sri-lanka.html"><h3>Accounting</h3><p>Double-entry accounting with Sri Lankan VAT handling, LKR and multi-currency books, bank reconciliation, IRD-ready reporting, and profit and cash flow in real time.</p><span>Accounting software in Sri Lanka</span></a></li>
+        <li><a href="payroll-software-sri-lanka.html"><h3>Payroll</h3><p>EPF 8%/12% and ETF 3% calculated automatically, PAYE/APIT tax tables, B-Card and C-Form generation, attendance integration, and salary slips on WhatsApp or email.</p><span>Payroll software in Sri Lanka</span></a></li>
+        <li><a href="fleet-management-sri-lanka.html"><h3>Fleet management</h3><p>Fuel logs, vehicle maintenance scheduling, driver management, trip records and cost-per-km reporting for transport and logistics businesses across Sri Lanka.</p><span>Fleet management in Sri Lanka</span></a></li>
+    </ul>
+    <div class="split product" id="businessx">
+        <div>
+            <h2 class="s-h2">BusinessX is ERPNext, made ready for Sri Lanka.</h2>
+            <p class="s-p">ERPNext is open-source and used by thousands of companies worldwide. BusinessX adds the local setup, print formats, integrations and support you need from day one. No per-user license fees. Your data stays yours, in the cloud or on your own server.</p>
+            <div class="btns"><a href="erpnext-implementation-sri-lanka.html" class="btn-line">How we implement ERPNext</a></div>
         </div>
-        <div class="svc-grid">
-            <div class="svc-card reveal">
-                <p class="svc-num">01</p>
-                <div class="svc-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                </div>
-                <h3>Custom ERP Solutions</h3>
-                <p>Full enterprise resource planning — inventory, sales, procurement, manufacturing and multi-branch operations — built on open-source ERPNext and customised module-by-module to your workflows. No per-user license fees, ever.</p>
-                <a href="erp-software-sri-lanka.html" class="svc-link">
-                    ERP software in Sri Lanka
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-            </div>
-            <div class="svc-card reveal reveal-d1">
-                <p class="svc-num">02</p>
-                <div class="svc-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg>
-                </div>
-                <h3>Accounting Software</h3>
-                <p>Double-entry accounting with Sri Lankan VAT handling, LKR + multi-currency books, bank reconciliation, and IRD-ready reporting. Real-time P&amp;L and cash-flow dashboards your accountant will actually enjoy.</p>
-                <a href="accounting-software-sri-lanka.html" class="svc-link">
-                    Accounting software in Sri Lanka
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-            </div>
-            <div class="svc-card reveal reveal-d2">
-                <p class="svc-num">03</p>
-                <div class="svc-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
-                </div>
-                <h3>Payroll Software</h3>
-                <p>Sri Lankan payroll done right — automated EPF 8%/12% and ETF 3% calculations, PAYE/APIT tax tables, B-Card &amp; C-Form generation, attendance integration and salary slips on WhatsApp or email.</p>
-                <a href="payroll-software-sri-lanka.html" class="svc-link">
-                    Payroll software in Sri Lanka
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-            </div>
-            <div class="svc-card reveal">
-                <p class="svc-num">04</p>
-                <div class="svc-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><path d="M16 8h4l3 5v3h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                </div>
-                <h3>Fleet Management</h3>
-                <p>Full fleet visibility — fuel logs, vehicle maintenance scheduling, driver management, trip records and cost-per-km reporting. Trusted by transport and logistics businesses across Sri Lanka.</p>
-                <a href="fleet-management-sri-lanka.html" class="svc-link">
-                    Fleet management in Sri Lanka
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                </a>
-            </div>
+        <div>
+            <ul class="plain-list"><li>POS and billing</li><li>Inventory and warehousing</li><li>Accounting and VAT</li><li>Payroll, EPF and ETF</li><li>HR and attendance</li><li>Purchasing</li><li>Manufacturing and recipes</li><li>Distribution and routes</li><li>CRM</li><li>AI invoice import</li><li>AI reports</li></ul>
+            <p class="disclaimer">ERPNext is open-source software by Frappe Technologies, licensed under GPL v3. BusinessX is Kodex's packaged configuration, customisation and support service built on it. When you need more, we build with Frappe, Laravel and React.</p>
         </div>
     </div>
 </section>
 
-<!-- ── BUILT FOR SRI LANKA ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:40px;" class="reveal">
-            <p class="s-eyebrow">Built for Sri Lanka</p>
+<section class="section aqua">
+    <div class="split" style="align-items:center">
+        <div>
             <h2 class="s-h2">The local details, already done.</h2>
-            <p class="s-p">Foreign ERPs need months of rework for Sri Lanka. BusinessX ships with it.</p>
+            <p class="s-p">Foreign ERPs need months of rework for Sri Lanka. BusinessX ships with it. Move the salary and check our arithmetic.</p>
+            <div class="check-strip" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:36px">
+                <div><p class="cc-t">VAT and SSCL invoicing</p><p class="cc-d">Both lines, TIN on print, and VAT return reports.</p></div>
+                <div><p class="cc-t">EPF and ETF payroll</p><p class="cc-d">C-Form, B-Card and PAYE/APIT tables.</p></div>
+                <div><p class="cc-t">Hikvision attendance</p><p class="cc-d">Fingerprint and face check-ins go straight into payroll.</p></div>
+                <div><p class="cc-t">Sinhala and English prints</p><p class="cc-d">Invoices, receipts and payslips in either or both.</p></div>
+                <div><p class="cc-t">Half-A4 dispatch notes</p><p class="cc-d">Sized for the paper you already use.</p></div>
+                <div><p class="cc-t">Invoices by email</p><p class="cc-d">Sent from your own domain via local SMTP.</p></div>
+                <div><p class="cc-t">LKR and multi-currency</p><p class="cc-d">USD, EUR and INR for importers and exporters.</p></div>
+                <div><p class="cc-t">Thermal POS printing</p><p class="cc-d">80mm receipts, cash drawers and barcode scanners.</p></div>
+            </div>
         </div>
-        <div class="check-strip rows-2 reveal">
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>VAT &amp; SSCL invoicing</p>
-                <p class="cc-d">Tax invoices with VAT and SSCL lines, TIN on print, and VAT return reports.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>EPF &amp; ETF payroll</p>
-                <p class="cc-d">8%/12% EPF and 3% ETF, C-Form and B-Card, PAYE/APIT tax tables.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Hikvision attendance</p>
-                <p class="cc-d">Fingerprint and face terminals sync check-ins straight into payroll.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Sinhala &amp; English prints</p>
-                <p class="cc-d">Invoices, receipts and payslips in Sinhala, English or both.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Half-A4 dispatch notes</p>
-                <p class="cc-d">Delivery and dispatch formats sized for the paper you already use.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Email invoices</p>
-                <p class="cc-d">Invoices and statements emailed from your own domain via local SMTP.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>LKR + multi-currency</p>
-                <p class="cc-d">LKR books with USD, EUR and INR transactions for importers and exporters.</p>
-            </div>
-            <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>Thermal POS printing</p>
-                <p class="cc-d">80mm receipts, cash drawers and barcode scanners that just work.</p>
-            </div>
+        <div>
+            <div data-tool="payslip"><div class="slip paper"><div class="ctrl "> <label class="field" for="psb">Basic salary (LKR a month)<input type="number" id="psb" min="0" max="5000000" step="1000" value="185000" inputmode="numeric"></label> <input type="range" id="psr" min="30000" max="600000" step="5000" value="185000" aria-label="Basic salary"></div> <div class="slip-top"><div><strong class="th">Salary slip</strong><p lang="si">වැටුප් පත්‍රිකාව</p></div><p class="r">Sample employee<br>Monthly</p></div><table><tbody><tr><td>Basic salary</td><td class="r">185,000.00</td></tr><tr><td>EPF, employee<small>8% of basic</small></td><td class="r">− 14,800.00</td></tr><tr><td>APIT<small>On earnings above Rs. 150,000</small></td><td class="r">− 2,100.00</td></tr><tr class="net"><td>Net salary</td><td class="r">168,100.00</td></tr><tr class="sub"><td>EPF, employer 12%</td><td class="r">22,200.00</td></tr><tr class="sub"><td>ETF, employer 3%</td><td class="r">5,550.00</td></tr><tr class="sub"><td>Total cost to the company</td><td class="r">212,750.00</td></tr></tbody></table></div></div>
+            <p class="tool-note">APIT rates for the 2026/27 tax year. An estimate, not tax advice. <a class="inline" href="payroll-software-sri-lanka.html">More on payroll</a></p>
         </div>
     </div>
 </section>
 
-<!-- ── AI ── -->
-<section id="ai" class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:40px;" class="reveal">
-            <p class="s-eyebrow">AI features</p>
-            <h2 class="s-h2">Less typing. Better answers.</h2>
-            <p class="s-p">Two AI tools built into BusinessX that most local ERP providers can't offer.</p>
+<section class="section">
+    <div class="head"><h2>Less typing. Better answers.</h2><p>Two AI tools built into BusinessX.</p></div>
+    <div class="ai">
+        <div>
+            <div class="stage" aria-hidden="true"><div class="read">
+                <div class="paper hand"><p>Flour 25kg x 4</p><p>Sugar 50kg x 1</p><p>Butter 10kg x 2</p><p>Total 78,400/=</p></div>
+                <svg width="34" height="24" viewBox="0 0 34 24" fill="none" stroke="#062840" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h27M21 3l9 9-9 9"/></svg>
+                <div class="paper"><h4>Draft purchase invoice</h4><table><tr><td>Flour</td><td class="r">100 kg</td></tr><tr><td>Sugar</td><td class="r">50 kg</td></tr><tr><td>Butter</td><td class="r">20 kg</td></tr><tr><td><b>Total</b></td><td class="r"><b>78,400.00</b></td></tr></table><p class="tick">Ready for you to check</p></div>
+            </div></div>
+            <h3>Photograph the bill. Skip the typing.</h3>
+            <p>Upload or photograph a supplier bill. BusinessX reads the supplier, items, quantities and taxes and drafts the purchase invoice for you to check and submit.</p>
         </div>
-        <div class="card-grid cols-2">
-            <div class="info-card reveal">
-                <h3>AI invoice import</h3>
-                <p>Upload or photograph a supplier bill. BusinessX reads the supplier, items, quantities and taxes and drafts the purchase invoice for you to check and submit.</p>
-                <div class="flow"><span>Supplier bill (PDF / photo)</span><b>→</b><span>AI reads lines &amp; tax</span><b>→</b><span>Draft purchase invoice</span></div>
+        <div>
+            <div class="stage b" aria-hidden="true">
+                <p class="ask">Which outlet had the most wastage last week?</p>
+                <div class="ans"><p>Kandy, with Rs. 18,600 written off.</p><div><span>Kandy</span><i style="width:100%">18,600</i></div><div><span>Negombo</span><i style="width:57%">10,650</i></div><div><span>Colombo</span><i style="width:41%">7,700</i></div></div>
             </div>
-            <div class="info-card reveal reveal-d1">
-                <h3>AI reports &amp; insights</h3>
-                <p>Ask in plain English — "which outlet had the most wastage last week?" — and get the answer from your live data, with the report behind it.</p>
-                <div class="flow"><span>Your question</span><b>→</b><span>Live ERP data</span><b>→</b><span>Answer + report</span></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ── TECH STACK ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div class="stack-strip reveal">
-            <div>
-                <p class="s-eyebrow" style="margin-bottom:12px;">Technology</p>
-                <h2 style="font-size:1.5rem; font-weight:700; letter-spacing:-.02em; color:var(--ink); margin-bottom:10px;">Open-source core.<br>Zero license fees.</h2>
-                <p style="font-size:.9rem; color:var(--muted); line-height:1.7; text-wrap:pretty;">We build on proven open-source business platforms — so your money goes into customisation that fits your business, not vendor licenses. AI-powered business intelligence turns your data into decisions.</p>
-            </div>
-            <div class="stack-pills">
-                <span class="stack-pill"><span class="sp-dot"></span>ERPNext</span>
-                <span class="stack-pill"><span class="sp-dot"></span>Frappe Framework</span>
-                <span class="stack-pill"><span class="sp-dot"></span>Laravel</span>
-                <span class="stack-pill"><span class="sp-dot"></span>React</span>
-                <span class="stack-pill"><span class="sp-dot"></span>AI Business Intelligence</span>
-                <span class="stack-pill"><span class="sp-dot"></span>Cloud or On-Premise</span>
-            </div>
+            <h3>Ask in plain English.</h3>
+            <p>Type a question and get the answer from your live data, with the report behind it so you can check where the number came from.</p>
         </div>
     </div>
 </section>
 
-<!-- ── PROCESS ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:40px;" class="reveal">
-            <p class="s-eyebrow">How it works</p>
-            <h2 class="s-h2">From first call to go-live.</h2>
-        </div>
-        <div class="steps reveal">
-            <div class="step">
-                <div class="st-num">1</div>
-                <h3>Free demo &amp; audit</h3>
-                <p>We show you BusinessX on your own kind of data and map your processes — on-site or remote, anywhere in Sri Lanka.</p>
-            </div>
-            <div class="step">
-                <div class="st-num">2</div>
-                <h3>Solution blueprint</h3>
-                <p>You get a clear proposal: modules, customisations, timeline and a fixed cost. No surprises later.</p>
-            </div>
-            <div class="step">
-                <div class="st-num">3</div>
-                <h3>Build &amp; migrate</h3>
-                <p>We configure, customise and migrate your data. Standard setups go live in 2–4 weeks.</p>
-            </div>
-            <div class="step">
-                <div class="st-num">4</div>
-                <h3>Train &amp; support</h3>
-                <p>Hands-on training for your team plus ongoing local support — by call, WhatsApp or visit.</p>
-            </div>
-        </div>
+<section class="section">
+    <div class="head"><h2>From first call to go-live.</h2></div>
+    <ol class="steps-x">
+        <li><h3>Free demo and audit</h3><p>We show you BusinessX on your own kind of data and map your processes, on-site or remote, anywhere in Sri Lanka.</p></li>
+        <li><h3>Solution blueprint</h3><p>You get a clear proposal: modules, customisations, timeline and a fixed cost. No surprises later.</p></li>
+        <li><h3>Build and migrate</h3><p>We configure, customise and migrate your data, then test it with you.</p></li>
+        <li><h3>Train and support</h3><p>Hands-on training for your team plus ongoing local support by call, WhatsApp or visit.</p></li>
+    </ol>
+    <div class="weeks">
+        <div><b>Standard accounting and inventory</b><span class="track"><i style="width:33.33%">2 to 4 weeks</i></span></div>
+        <div><b>Full custom, multi-branch</b><span class="track"><i style="width:100%">6 to 12 weeks</i></span></div>
     </div>
 </section>
 
-<!-- ── PRICING ── -->
-<section id="pricing" class="section" style="background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
-    <div class="section-max">
-        <div style="text-align:center; max-width:600px; margin:0 auto 48px;" class="reveal">
-            <p class="s-eyebrow">Pricing</p>
-            <h2 class="s-h2">Transparent pricing, from day one.</h2>
-            <p class="s-p" style="margin:0 auto;">Because our platforms are open-source, you skip the Rs. millions in license fees enterprise ERPs charge. These are typical starting points — you get a fixed quote after a free demo.</p>
-        </div>
-        <div class="card-grid cols-3">
-            <div class="info-card reveal">
-                <h3 style="margin-bottom:4px;">Starter</h3>
-                <p style="font-size:.82rem; margin-bottom:16px;">Shops, bakeries &amp; single outlets.</p>
-                <p style="font-size:2rem; font-weight:800; color:var(--ink); letter-spacing:-.03em; margin-bottom:2px;">from $65<span style="font-size:.9rem; font-weight:500; color:var(--muted);">/mo</span></p>
-                <p style="font-size:.75rem; color:var(--faint); margin-bottom:18px;">≈ LKR 20,000 · POS + inventory</p>
-                <ul style="margin:0 0 20px;"><li>POS &amp; billing</li><li>Inventory &amp; stock reconciliation</li><li>Sinhala/English receipts</li><li>Cloud hosting &amp; backups</li></ul>
-                <a href="#contact" class="btn-line" style="width:100%; justify-content:center;">Get Started</a>
-            </div>
-            <div class="info-card reveal reveal-d1" style="border-color:var(--aqua); box-shadow:0 4px 24px rgba(31,227,192,.13);">
-                <h3 style="margin-bottom:4px;">Growth</h3>
-                <p style="font-size:.82rem; margin-bottom:16px;">Growing, multi-branch businesses.</p>
-                <p style="font-size:2rem; font-weight:800; color:var(--ink); letter-spacing:-.03em; margin-bottom:2px;">from $160<span style="font-size:.9rem; font-weight:500; color:var(--muted);">/mo</span></p>
-                <p style="font-size:.75rem; color:var(--faint); margin-bottom:18px;">≈ LKR 50,000 · + accounting, HR &amp; payroll</p>
-                <ul style="margin:0 0 20px;"><li>Everything in Starter</li><li>Accounting, VAT &amp; SSCL</li><li>Payroll, EPF/ETF &amp; attendance</li><li>AI invoice import</li></ul>
-                <a href="#contact" class="btn-dark" style="width:100%; justify-content:center;">Get Started</a>
-            </div>
-            <div class="info-card reveal reveal-d2">
-                <h3 style="margin-bottom:4px;">Custom</h3>
-                <p style="font-size:.82rem; margin-bottom:16px;">Manufacturing, distribution &amp; groups.</p>
-                <p style="font-size:2rem; font-weight:800; color:var(--ink); letter-spacing:-.03em; margin-bottom:2px;">Quoted</p>
-                <p style="font-size:.75rem; color:var(--faint); margin-bottom:18px;">fixed-cost proposal after free audit</p>
-                <ul style="margin:0 0 20px;"><li>Multi-company &amp; cost centres</li><li>Custom modules &amp; integrations</li><li>On-premise option</li><li>AI reports &amp; dashboards</li></ul>
-                <a href="#contact" class="btn-line" style="width:100%; justify-content:center;">Request a Quote</a>
-            </div>
-        </div>
+<section id="pricing" class="section">
+    <div class="head"><h2>Prices you can see before you call.</h2><p>Our platforms are open-source, so you skip the license fees that enterprise ERPs charge. These are typical starting points. You get a fixed quote after a free demo.</p></div>
+    <div class="plans">
+        <div><h3>Starter</h3><p>Shops, bakeries and single outlets.</p><p class="price"><small>from</small> $65<small>/mo</small></p><p>About LKR 20,000. POS and inventory.</p>
+            <ul class="feat-list"><li>POS and billing</li><li>Inventory and stock reconciliation</li><li>Sinhala/English receipts</li><li>Cloud hosting and backups</li></ul><a href="#contact" class="btn-line" data-ask="I'd like a quote for the Starter plan.">Ask about Starter</a></div>
+        <div><h3>Growth</h3><p>Growing, multi-branch businesses.</p><p class="price"><small>from</small> $160<small>/mo</small></p><p>About LKR 50,000. Adds accounting, HR and payroll.</p>
+            <ul class="feat-list"><li>Everything in Starter</li><li>Accounting, VAT and SSCL</li><li>Payroll, EPF/ETF and attendance</li><li>AI invoice import</li></ul><a href="#contact" class="btn-dark" data-ask="I'd like a quote for the Growth plan.">Ask about Growth</a></div>
+        <div><h3>Custom</h3><p>Manufacturing, distribution and groups.</p><p class="price">Quoted</p><p>A fixed cost, after a free audit.</p>
+            <ul class="feat-list"><li>Multi-company and cost centres</li><li>Custom modules and integrations</li><li>On-premise option</li><li>AI reports and dashboards</li></ul><a href="#contact" class="btn-line" data-ask="I'd like a quote for a custom system.">Request a quote</a></div>
     </div>
 </section>
 
-<!-- ── HOSTING & SUPPORT ── -->
 <section id="support" class="section">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:40px;" class="reveal">
-            <p class="s-eyebrow">Hosting &amp; support</p>
-            <h2 class="s-h2">Your server or ours. Local people either way.</h2>
-        </div>
-        <div class="card-grid cols-3">
-            <div class="info-card reveal">
-                <h3>Cloud hosted</h3>
-                <p>We run it for you. Access from any branch or phone, with no server to maintain.</p>
-                <ul><li>Automated daily backups</li><li>Updates and security patches</li><li>SSL and your own domain</li></ul>
-            </div>
-            <div class="info-card reveal reveal-d1">
-                <h3>On-premise</h3>
-                <p>Installed on your own server for strict data policies or unreliable internet.</p>
-                <ul><li>Your hardware, your data</li><li>Optional off-site backup</li><li>Remote maintenance by Kodex</li></ul>
-            </div>
-            <div class="info-card reveal reveal-d2">
-                <h3>Support &amp; SLA</h3>
-                <p>A written support agreement with agreed response times — from people who know your setup.</p>
-                <ul><li>Sinhala &amp; English support</li><li>Phone, WhatsApp &amp; on-site visits</li><li>Staff training at go-live</li></ul>
-            </div>
-        </div>
-        <p class="s-p reveal" style="margin-top:28px; max-width:none;">Comparing options? Read <a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP and QuickBooks</a>.</p>
+    <div class="head"><h2>Your server or ours. Local people either way.</h2></div>
+    <div class="card-grid cols-3">
+        <div class="info-card"><h3>Cloud hosted</h3><p>We run it for you. Access from any branch or phone, with no server to maintain.</p><ul><li>Automated daily backups</li><li>Updates and security patches</li><li>SSL and your own domain</li></ul></div>
+        <div class="info-card"><h3>On-premise</h3><p>Installed on your own server for strict data policies or unreliable internet.</p><ul><li>Your hardware, your data</li><li>Optional off-site backup</li><li>Remote maintenance by Kodex</li></ul></div>
+        <div class="info-card"><h3>Support agreement</h3><p>Agreed response times in writing, from people who know your setup.</p><ul><li>Sinhala and English support</li><li>Phone, WhatsApp and on-site visits</li><li>Staff training at go-live</li></ul></div>
     </div>
+    <p class="s-p" style="margin-top:36px">Comparing options? Read <a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP and QuickBooks</a>.</p>
 </section>
 
-<!-- ── INTERNATIONAL ── -->
-<section id="international" class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div class="panel panel-navy reveal">
-            <div class="split">
-                <div>
-                    <p class="s-eyebrow">Outside Sri Lanka</p>
-                    <h2 class="s-h2">Overseas? Tell us what you need and we build around it.</h2>
-                    <p class="s-p">We take on projects for businesses abroad and do the whole job remotely — setup, customisation, training and support. That includes FitnessX with the face-recognition devices you already have, or new Hikvision or ZKTeco terminals, configured without a site visit. No travel saves time and money on both sides.</p>
-                </div>
-                <div class="region-grid">
-                    <a class="region-card" href="erpnext-implementation-dubai-uae.html">
-                        <strong>Dubai &amp; the UAE</strong>
-                        <span>ERPNext and FitnessX, customised to your requirements and set up remotely.</span>
-                        <em>For UAE businesses →</em>
-                    </a>
-                    <a class="region-card" href="erpnext-implementation-singapore.html">
-                        <strong>Singapore</strong>
-                        <span>ERPNext and FitnessX, customised to your requirements and set up remotely.</span>
-                        <em>For Singapore businesses →</em>
-                    </a>
-                </div>
-            </div>
+<section id="international" class="section navy">
+    <div class="split">
+        <div>
+            <h2 class="s-h2">Overseas? We do the whole job remotely.</h2>
+            <p class="s-p">Setup, customisation, training and support, without a site visit. That includes FitnessX with the face-recognition devices you already have, or new Hikvision or ZKTeco terminals.</p>
+        </div>
+        <div class="where">
+            <a href="erpnext-implementation-dubai-uae.html"><strong>Dubai and the UAE</strong><span>ERPNext and FitnessX, customised to your requirements</span><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
+            <a href="erpnext-implementation-singapore.html"><strong>Singapore</strong><span>ERPNext and FitnessX, customised to your requirements</span><svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
         </div>
     </div>
 </section>
 
-<!-- ── FAQ ── -->
 <section id="faq" class="section">
-    <div class="section-max" style="max-width:780px;">
-        <div style="text-align:center;" class="reveal">
-            <p class="s-eyebrow">Frequently asked</p>
-            <h2 class="s-h2">Questions, answered.</h2>
-        </div>
-        <div class="faq-list">
-            <details class="faq-item reveal" open>
+    <div class="faq"><h2 class="s-h2">Questions, answered.</h2><div class="faq-list">
+            <details class="faq-item" open>
                 <summary>How much does a custom ERP system cost in Sri Lanka?</summary>
                 <p>Implementations start from around USD 65/month (≈ LKR 20,000) for small businesses. Because we build on open-source ERPNext, there are zero license fees — you pay only for implementation, customisation and support. Enterprise ERPs like SAP can cost Rs. 40–60M; we deliver comparable functionality at a fraction of that.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Does your payroll software handle EPF, ETF and PAYE?</summary>
                 <p>Yes — EPF 8%/12% and ETF 3% calculations, PAYE/APIT tax tables, B-Card and C-Form generation, and IRD-ready reporting are built in from day one.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>What is BusinessX, and what is ERPNext?</summary>
                 <p>BusinessX is our packaged ERP for Sri Lankan businesses. It's powered by ERPNext — a leading open-source ERP built on the Frappe framework and used by thousands of companies worldwide. ERPNext is GPL-licensed, so there are no per-user license fees and you own your data. We add the Sri Lankan setup, integrations, customisation and support. <a href="erpnext-implementation-sri-lanka.html">More on ERPNext implementation →</a></p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>How long does an implementation take?</summary>
                 <p>A standard accounting + inventory setup goes live in 2–4 weeks. Full custom ERP with multi-branch operations, custom approvals and integrations typically takes 6–12 weeks.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Do you serve businesses outside Colombo?</summary>
                 <p>Yes — we serve businesses island-wide across Sri Lanka with remote implementation and on-site visits where needed. We also take on projects for businesses overseas, set up remotely — see <a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai and the UAE</a> and <a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a>.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Can you migrate our data from Excel or our current system?</summary>
                 <p>Yes. Data migration is part of every implementation — customers, suppliers, items, opening balances and transaction history from Excel, QuickBooks, Tally or any legacy system.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Do you build fleet management software in Sri Lanka?</summary>
                 <p>Yes — fleet management is one of our core solutions. We build custom systems covering fuel logs, vehicle maintenance scheduling, driver management, trip records and cost-per-km reporting. <a href="fleet-management-sri-lanka.html">Learn more about fleet management →</a></p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Can I host my ERP in the cloud or on my own server?</summary>
                 <p>Both. We offer managed cloud hosting with automated backups, or on-premise installation on your own server. Support is available in Sinhala and English by phone, WhatsApp and on-site visits.</p>
             </details>
-        </div>
-    </div>
+        </div></div>
 </section>
 
-<!-- ── CONTACT ── -->
-<section id="contact" class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div class="contact-wrap reveal">
-            <p class="s-eyebrow">Get in touch</p>
-            <h2>Book a free demo.</h2>
-            <p class="s-p">Tell us about your business — we'll respond within one business day. Prefer chat? <a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp us</a>.</p>
-            <div class="contact-meta">
-                <a href="tel:+94768611160">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
-                    +94 76 861 1160
-                </a>
-                <a href="https://wa.me/94768611160" target="_blank" rel="noopener">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path></svg>
-                    WhatsApp us
-                </a>
-                <a href="mailto:accounts@kodex.lk">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                    accounts@kodex.lk
-                </a>
-            </div>
-            <form class="c-form" id="kodex-contact-form">
-                <div class="c-row">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                    <input type="email" name="email" placeholder="Work Email" required>
-                </div>
-                <div class="c-row">
-                    <input type="text" name="company" placeholder="Company Name">
-                    <input type="tel" name="phone" placeholder="Phone / WhatsApp (with country code)" autocomplete="tel">
-                </div>
-                <select name="country" aria-label="Country">
-                    <option value="Sri Lanka" selected>Sri Lanka</option>
-                    <option value="United Arab Emirates">United Arab Emirates</option>
-                    <option value="Singapore">Singapore</option>
-                    <option value="Other">Another country</option>
-                </select>
-                <select name="interest" required aria-label="What are you interested in?">
-                    <option value="" disabled selected>I'm interested in…</option>
-                    <option value="demo">Book a BusinessX demo</option>
-                    <option value="erpnext">ERPNext implementation / support</option>
-                    <option value="custom-erp">Custom ERP Solution</option>
-                    <option value="accounting">Accounting Software</option>
-                    <option value="payroll">Payroll Software (EPF/ETF)</option>
-                    <option value="fitnessx">Fitnessx — Gym Management</option>
-                    <option value="fleet">Fleet Management</option>
-                    <option value="other">Other / Not Sure Yet</option>
-                </select>
-                <textarea name="message" placeholder="Briefly describe your business and what you'd like to improve…"></textarea>
-                <button type="submit" class="c-submit">Send Message →</button>
-            </form>
+<section id="contact" class="section navy">
+    <div class="split">
+        <div>
+            <h2 class="s-h2">Book a free demo.</h2>
+            <p class="s-p">Tell us about your business and we'll respond within one business day.</p>
+            <ul class="contact-lines">
+                <li><span>Call</span><a href="tel:+94768611160">+94 76 861 1160</a></li>
+                <li><span>WhatsApp</span><a href="https://wa.me/94768611160" target="_blank" rel="noopener">+94 76 861 1160</a></li>
+                <li><span>Email</span><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></li>
+                <li><span>Office</span><p>No 183, 3rd Floor, Wijaya Mawatha, Peellawatta, Andiambalama 11558</p></li>
+            </ul>
         </div>
+        <form class="c-form" id="kodex-contact-form">
+            <div class="c-row">
+                <label for="c-name">Your name<input type="text" id="c-name" name="name" autocomplete="name" required></label>
+                <label for="c-email">Work email<input type="email" id="c-email" name="email" autocomplete="email" required></label>
+            </div>
+            <div class="c-row">
+                <label for="c-company">Company<input type="text" id="c-company" name="company" autocomplete="organization"></label>
+                <label for="c-phone">Phone or WhatsApp<input type="tel" id="c-phone" name="phone" autocomplete="tel" placeholder="With country code"></label>
+            </div>
+            <div class="c-row">
+                <label for="c-country">Country<select id="c-country" name="country"><option selected>Sri Lanka</option><option>United Arab Emirates</option><option>Singapore</option><option value="Other">Another country</option></select></label>
+                <label for="c-interest">Interested in<select id="c-interest" name="interest"><option value="demo">A BusinessX demo</option><option value="erpnext">ERPNext implementation or support</option><option value="custom-erp">Custom ERP</option><option value="accounting">Accounting software</option><option value="payroll">Payroll software (EPF/ETF)</option><option value="fitnessx">Fitnessx gym management</option><option value="fleet">Fleet management</option><option value="other">Other, or not sure yet</option></select></label>
+            </div>
+            <label for="c-message">What would you like to improve?<textarea id="c-message" name="message"></textarea></label>
+            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button type="submit" class="c-submit">Send message</button>
+            <p class="form-status" role="status"></p>
+        </form>
     </div>
 </section>
 
 </main>
 
-<!-- ── FOOTER ── -->
+
 <footer>
     <div class="footer-inner">
-        <div class="footer-brand">
-            <div class="fb-logo">
-                <img src="uploads/kodex_logo_web.png" alt="Kodex logo" width="28" height="28" loading="lazy" decoding="async">
-                <span class="fb-name">KODEX<span>.</span></span>
-            </div>
-            <p>ERP and business systems for Sri Lankan businesses. BusinessX — powered by ERPNext. Supported island-wide in Sinhala and English, with remote setup for businesses overseas.</p>
-        </div>
-        <div class="footer-col">
-            <h3>Solutions</h3>
-            <nav>
-                <a href="erp-software-sri-lanka.html">ERP Software Sri Lanka</a>
-                <a href="erpnext-implementation-sri-lanka.html">ERPNext Implementation</a>
-                <a href="accounting-software-sri-lanka.html">Accounting Software</a>
-                <a href="payroll-software-sri-lanka.html">Payroll Software</a>
-                <a href="fleet-management-sri-lanka.html">Fleet Management</a>
-                <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Fitnessx — Gym Software</a>
-            </nav>
-        </div>
-        <div class="footer-col">
-            <h3>Industries &amp; guides</h3>
-            <nav>
-                <a href="bakery-restaurant-pos-sri-lanka.html">Bakery &amp; Restaurant POS</a>
-                <a href="distribution-erp-sri-lanka.html">Distribution &amp; Water Bottling</a>
-                <a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP, QuickBooks</a>
-                <a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai &amp; UAE</a>
-                <a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a>
-                <a href="blog.html">Blog</a>
-                <a href="#pricing">Pricing</a>
-                <a href="#faq">FAQ</a>
-            </nav>
-        </div>
-        <div class="footer-col">
-            <h3>Contact</h3>
-            <p class="fc-text">No 183, 3rd Floor,<br>Wijaya Mawatha, Peellawatta,<br>Andiambalama 11558, Sri Lanka</p>
-            <p class="fc-text" style="margin-top:8px;"><a href="tel:+94768611160">+94 76 861 1160</a><br><a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></p>
-        </div>
+        <div><a href="index.html" class="nav-logo"><img src="uploads/kodex_logo_web.png" alt="" width="34" height="34" loading="lazy">Kodex</a>
+            <p>ERP and business systems for Sri Lankan businesses. BusinessX, powered by ERPNext. Supported island-wide in Sinhala and English, with remote setup for businesses overseas.</p></div>
+        <div><h3>Solutions</h3><nav aria-label="Solutions">
+            <a href="erp-software-sri-lanka.html">ERP software Sri Lanka</a><a href="erpnext-implementation-sri-lanka.html">ERPNext implementation</a><a href="accounting-software-sri-lanka.html">Accounting software</a><a href="payroll-software-sri-lanka.html">Payroll software</a><a href="fleet-management-sri-lanka.html">Fleet management</a><a href="https://fitnessx.lk/" target="_blank" rel="noopener">Fitnessx gym software</a></nav></div>
+        <div><h3>Industries and guides</h3><nav aria-label="Industries and guides">
+            <a href="bakery-restaurant-pos-sri-lanka.html">Bakery and restaurant POS</a><a href="distribution-erp-sri-lanka.html">Distribution and water bottling</a><a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP, QuickBooks</a><a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai and UAE</a><a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a><a href="blog.html">Guides</a><a href="#faq">FAQ</a></nav></div>
+        <div><h3>Contact</h3><p>No 183, 3rd Floor,<br>Wijaya Mawatha, Peellawatta,<br>Andiambalama 11558, Sri Lanka</p>
+            <nav aria-label="Contact" style="margin-top:10px"><a href="tel:+94768611160">+94 76 861 1160</a><a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></nav></div>
     </div>
-    <div class="footer-bottom">
-        <span>© 2026 Kodex Business Solutions. All Rights Reserved.</span>
-        <span>ERPNext is open-source software by Frappe Technologies (GPL v3). Kodex is an independent implementer.</span>
-    </div>
+    <div class="footer-bottom"><span>© 2026 Kodex Business Solutions</span><span>ERPNext is open-source software by Frappe Technologies (GPL v3). Kodex is an independent implementer.</span></div>
 </footer>
 
+<script src="assets/tools.js" defer></script>
 <script src="assets/site.js" defer></script>
-
 </body>
 </html>

@@ -24,139 +24,120 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the payroll software calculate EPF and ETF automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes — employee EPF 8%, employer EPF 12% and ETF 3% are calculated automatically on each payroll run, with monthly C-Forms and B-Cards generated for submission."}},{"@type":"Question","name":"Is PAYE/APIT tax calculation included?","acceptedAnswer":{"@type":"Answer","text":"Yes — current IRD APIT tax tables are built in, applied per employee, and updated by us when regulations change."}},{"@type":"Question","name":"Can it connect to our fingerprint attendance machine?","acceptedAnswer":{"@type":"Answer","text":"Yes — we integrate biometric attendance devices so overtime, late deductions and no-pay days flow into payroll automatically."}}]}</script>
 
     <link rel="icon" type="image/x-icon" href="uploads/kodex_favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script>document.documentElement.className+=' js'</script>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap"></noscript>
+    <link rel="preload" href="assets/fonts/yaldevi-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <header>
     <div class="nav">
-        <a href="index.html" class="nav-logo" aria-label="Kodex — home">
-            <img src="uploads/kodex_logo_web.png" alt="Kodex logo" width="32" height="32" loading="eager" decoding="async">
-            <span class="nav-logo-text">KODEX<span>.</span></span>
-        </a>
-        <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo" aria-label="Kodex home"><img src="uploads/kodex_logo_web.png" alt="" width="34" height="34">Kodex</a>
+        <nav class="nav-links" aria-label="Main">
             <div class="nav-dd active">
-                <button type="button" class="nav-dd-btn" aria-expanded="false">Solutions <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                <div class="nav-dd-menu"><a href="erp-software-sri-lanka.html"><strong>ERP Software</strong><span>Inventory, POS, manufacturing</span></a><a href="erpnext-implementation-sri-lanka.html"><strong>ERPNext Implementation</strong><span>Setup, migration, hosting, support</span></a><a href="accounting-software-sri-lanka.html"><strong>Accounting</strong><span>VAT, SSCL, IRD-ready books</span></a><a href="payroll-software-sri-lanka.html"><strong>Payroll</strong><span>EPF/ETF, PAYE, attendance</span></a><a href="fleet-management-sri-lanka.html"><strong>Fleet Management</strong><span>Fuel, maintenance, trips</span></a></div>
+                <button type="button" class="nav-dd-btn" aria-expanded="false">Solutions <svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5"/></svg></button>
+                <div class="nav-dd-menu"><a href="erp-software-sri-lanka.html"><strong>ERP software</strong><span>Inventory, POS, manufacturing</span></a><a href="erpnext-implementation-sri-lanka.html"><strong>ERPNext implementation</strong><span>Setup, migration, support</span></a><a href="accounting-software-sri-lanka.html"><strong>Accounting</strong><span>VAT, SSCL and multi-currency</span></a><a href="payroll-software-sri-lanka.html"><strong>Payroll</strong><span>EPF, ETF and APIT</span></a><a href="fleet-management-sri-lanka.html"><strong>Fleet management</strong><span>Fuel, service and cost per km</span></a></div>
             </div>
             <div class="nav-dd">
-                <button type="button" class="nav-dd-btn" aria-expanded="false">Industries <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                <div class="nav-dd-menu"><a href="https://fitnessx.lk/" target="_blank" rel="noopener"><strong>Gyms &amp; Fitness</strong><span>Fitnessx — gym software ↗</span></a><a href="bakery-restaurant-pos-sri-lanka.html"><strong>Bakery &amp; Restaurant</strong><span>POS, recipes, daily stock</span></a><a href="distribution-erp-sri-lanka.html"><strong>Distribution &amp; Water</strong><span>Routes, van stock, empties</span></a><a href="distribution-erp-sri-lanka.html#multi-company"><strong>Multi-company Groups</strong><span>Separate books, group reports</span></a></div>
+                <button type="button" class="nav-dd-btn" aria-expanded="false">Industries <svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5"/></svg></button>
+                <div class="nav-dd-menu"><a href="https://fitnessx.lk/" target="_blank" rel="noopener"><strong>Gyms and fitness</strong><span>Fitnessx, our gym software</span></a><a href="bakery-restaurant-pos-sri-lanka.html"><strong>Bakeries and restaurants</strong><span>POS and daily reconciliation</span></a><a href="distribution-erp-sri-lanka.html"><strong>Distribution and bottling</strong><span>Routes, van stock, empties</span></a><a href="distribution-erp-sri-lanka.html#multi-company"><strong>Groups of companies</strong><span>One system, separate books</span></a></div>
             </div>
             <a href="index.html#pricing">Pricing</a>
-            <a href="blog.html">Blog</a>
-            <a href="index.html#contact" class="nav-cta">Book a Free Demo</a>
+            <a href="blog.html">Guides</a>
+            <a href="index.html#contact" class="nav-cta">Book a free demo</a>
         </nav>
-        <button class="burger" aria-label="Open menu" onclick="toggleMenu()">
-            <span></span><span></span><span></span>
-        </button>
+        <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
     </div>
-    <nav class="mobile-nav" id="mobileNav">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <p class="mnav-h">Solutions</p>
-        <a href="erp-software-sri-lanka.html" onclick="toggleMenu()">ERP Software</a>
-        <a href="erpnext-implementation-sri-lanka.html" onclick="toggleMenu()">ERPNext Implementation</a>
-        <a href="accounting-software-sri-lanka.html" onclick="toggleMenu()">Accounting</a>
-        <a href="payroll-software-sri-lanka.html" onclick="toggleMenu()">Payroll</a>
-        <a href="fleet-management-sri-lanka.html" onclick="toggleMenu()">Fleet Management</a>
+        <a href="erp-software-sri-lanka.html">ERP software</a>
+        <a href="erpnext-implementation-sri-lanka.html">ERPNext implementation</a>
+        <a href="accounting-software-sri-lanka.html">Accounting</a>
+        <a href="payroll-software-sri-lanka.html">Payroll</a>
+        <a href="fleet-management-sri-lanka.html">Fleet management</a>
         <p class="mnav-h">Industries</p>
-        <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Gyms &amp; Fitness</a>
-        <a href="bakery-restaurant-pos-sri-lanka.html" onclick="toggleMenu()">Bakery &amp; Restaurant</a>
-        <a href="distribution-erp-sri-lanka.html" onclick="toggleMenu()">Distribution &amp; Water</a>
-        <a href="distribution-erp-sri-lanka.html#multi-company" onclick="toggleMenu()">Multi-company Groups</a>
+        <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Gyms and fitness</a>
+        <a href="bakery-restaurant-pos-sri-lanka.html">Bakeries and restaurants</a>
+        <a href="distribution-erp-sri-lanka.html">Distribution and bottling</a>
+        <a href="distribution-erp-sri-lanka.html#multi-company">Groups of companies</a>
         <p class="mnav-h">Company</p>
-        <a href="index.html#pricing" onclick="toggleMenu()">Pricing</a>
-        <a href="blog.html" onclick="toggleMenu()">Blog</a>
-        <a href="index.html#contact" onclick="toggleMenu()">Book a Free Demo</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="blog.html">Guides</a>
+        <a href="index.html#contact" class="nav-cta">Book a free demo</a>
     </nav>
 </header>
 
 <main id="main">
 
-<!-- ── PAGE HERO ── -->
-<div class="page-hero">
-    <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Payroll Software Sri Lanka</span></div>
-    <h1>Payroll software with <em>EPF, ETF &amp; PAYE</em> built in.</h1>
+<div class="page-hero navy">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Home</a><span>/</span><span>Payroll Software Sri Lanka</span></nav>
+<div class="with-tool">
+<div>
+<h1>Payroll software with EPF, ETF &amp; PAYE built in</h1>
     <p class="lede">Run accurate Sri Lankan payroll in minutes — EPF 8%/12% and ETF 3% calculated automatically, APIT tax tables applied per employee, B-Cards and C-Forms generated for submission. From attendance machine to salary slip, one system.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px;">
-        <a href="index.html#contact" class="btn-dark">Get a Free Consultation
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <a href="https://wa.me/94768611160" target="_blank" rel="noopener" class="btn-line">WhatsApp 076 861 1160</a>
+    <div class="btns">
+        <a href="index.html#contact" class="btn-dark">Get a free consultation <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
+        <a href="https://wa.me/94768611160" target="_blank" rel="noopener" class="btn-line">WhatsApp +94 76 861 1160</a>
     </div>
 </div>
+<div><div data-tool="payslip" data-full><div class="slip paper"><div class="ctrl two"> <label class="field" for="psb">Basic salary (LKR a month)<input type="number" id="psb" min="0" max="5000000" step="1000" value="185000" inputmode="numeric"></label> <label class="field" for="psa">Allowances outside EPF<input type="number" id="psa" min="0" max="5000000" step="1000" value="20000" inputmode="numeric"></label></div> <div class="slip-top"><div><strong class="th">Salary slip</strong><p lang="si">වැටුප් පත්‍රිකාව</p></div><p class="r">Sample employee<br>Monthly</p></div><table><tbody><tr><td>Basic salary</td><td class="r">185,000.00</td></tr><tr><td>Allowances</td><td class="r">20,000.00</td></tr><tr><td>EPF, employee<small>8% of basic</small></td><td class="r">− 14,800.00</td></tr><tr><td>APIT<small>On earnings above Rs. 150,000</small></td><td class="r">− 3,300.00</td></tr><tr class="net"><td>Net salary</td><td class="r">186,900.00</td></tr><tr class="sub"><td>EPF, employer 12%</td><td class="r">22,200.00</td></tr><tr class="sub"><td>ETF, employer 3%</td><td class="r">5,550.00</td></tr><tr class="sub"><td>Total cost to the company</td><td class="r">232,750.00</td></tr></tbody></table></div></div><p class="tool-note">APIT rates for the 2026/27 tax year, on regular monthly pay. An estimate, not tax advice.</p></div>
+</div>
+</div>
 
-<!-- ── COMPLIANCE ── -->
-<section class="section" style="padding-top:50px;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:40px;" class="reveal">
-            <p class="s-eyebrow">Compliance first</p>
+<section class="section">
+    <div>
+        <div class="head">
             <h2 class="s-h2">Every statutory requirement, automated.</h2>
             <p class="s-p">Manual EPF spreadsheets and last-minute C-Form scrambles cost time and risk penalties. Our payroll engine handles statutory compliance on every run.</p>
         </div>
-        <div class="check-strip reveal">
+        <div class="check-strip">
             <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>EPF 8% / 12%</p>
+                <p class="cc-t">EPF 8% / 12%</p>
                 <p class="cc-d">Employee and employer contributions computed on the correct earnings base, every month.</p>
             </div>
             <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>ETF 3%</p>
+                <p class="cc-t">ETF 3%</p>
                 <p class="cc-d">Employer ETF tracked and reported alongside EPF — one consolidated submission pack.</p>
             </div>
             <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>PAYE / APIT</p>
+                <p class="cc-t">PAYE / APIT</p>
                 <p class="cc-d">Current IRD tax tables applied per employee — updated by us when regulations change.</p>
             </div>
             <div class="check-cell">
-                <p class="cc-t"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#17c4a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>B-Card &amp; C-Form</p>
+                <p class="cc-t">B-Card &amp; C-Form</p>
                 <p class="cc-d">Statutory forms generated automatically, ready for EPF/ETF submission each month.</p>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ── FEATURES ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:44px;" class="reveal">
-            <p class="s-eyebrow">Beyond compliance</p>
+<section class="section">
+    <div>
+        <div class="head">
             <h2 class="s-h2">From attendance to salary slip.</h2>
         </div>
         <div class="card-grid cols-3">
-            <div class="info-card reveal">
-                <div class="ic-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+            <div class="info-card">
                 <h3>Attendance Integration</h3>
                 <p>Biometric / fingerprint devices feed attendance straight into payroll — overtime, late deductions and no-pay days computed automatically.</p>
             </div>
-            <div class="info-card reveal reveal-d1">
-                <div class="ic-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"></path></svg></div>
+            <div class="info-card">
                 <h3>Slips by WhatsApp &amp; Email</h3>
                 <p>Salary slips delivered to each employee digitally — no printing, no envelopes, full history available anytime.</p>
             </div>
-            <div class="info-card reveal reveal-d2">
-                <div class="ic-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg></div>
+            <div class="info-card">
                 <h3>Loans &amp; Advances</h3>
                 <p>Staff loans, salary advances and festival advances tracked with automatic instalment deductions.</p>
             </div>
-            <div class="info-card reveal">
-                <div class="ic-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+            <div class="info-card">
                 <h3>Leave Management</h3>
                 <p>Annual, casual and medical leave balances tracked per employee, with approval workflows and no-pay integration.</p>
             </div>
-            <div class="info-card reveal reveal-d1">
-                <div class="ic-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></div>
+            <div class="info-card">
                 <h3>Bank Transfer Files</h3>
                 <p>Salary payment files generated in your bank's bulk-transfer format — pay 500 staff in one upload.</p>
             </div>
-            <div class="info-card reveal reveal-d2">
-                <div class="ic-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></div>
+            <div class="info-card">
                 <h3>Cost Analytics</h3>
                 <p>Payroll cost by department, branch and project — see exactly where your salary budget goes, with AI-flagged anomalies.</p>
             </div>
@@ -164,27 +145,21 @@
     </div>
 </section>
 
-<!-- ── FAQ ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max" style="max-width:780px;">
-        <div class="reveal">
-            <p class="s-eyebrow">Payroll FAQ</p>
-            <h2 class="s-h2">Common questions.</h2>
-        </div>
-        <div class="faq-list">
-            <details class="faq-item reveal" open>
+<section class="section">
+    <div class="faq"><h2 class="s-h2">Common questions.</h2><div class="faq-list">
+            <details class="faq-item" open>
                 <summary>Does it calculate EPF and ETF automatically?</summary>
                 <p>Yes — employee EPF 8%, employer EPF 12% and ETF 3% are calculated automatically on each payroll run, with monthly C-Forms and B-Cards generated for submission.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Is PAYE/APIT tax calculation included?</summary>
                 <p>Yes — current IRD APIT tax tables are built in, applied per employee, and updated by us when regulations change.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Can it connect to our fingerprint attendance machine?</summary>
                 <p>Yes — we integrate biometric attendance devices so overtime, late deductions and no-pay days flow into payroll automatically.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>How many employees can it handle?</summary>
                 <p>From 5 to 5,000+. Because the platform is open-source there are no per-employee license fees — your cost doesn't balloon as you grow.</p>
             </details>
@@ -192,66 +167,25 @@
     </div>
 </section>
 
-<!-- ── CTA ── -->
-<section class="section" style="padding-top:0;">
-    <div class="cta-band reveal">
-        <h2>Run next month's payroll the easy way.</h2>
-        <p>Book a free consultation — we'll demo a full payroll run with EPF/ETF and APIT on sample data.</p>
-        <a href="index.html#contact" class="btn-aqua">Get a Free Consultation
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-    </div>
-</section>
+<section class="cta-band"><div><h2>Run next month's payroll the easy way.</h2><p>Book a free consultation — we'll demo a full payroll run with EPF/ETF and APIT on sample data.</p></div><a href="index.html#contact" class="btn-aqua">Get a free consultation <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a></section>
 
 </main>
 
-<!-- ── FOOTER ── -->
 <footer>
     <div class="footer-inner">
-        <div class="footer-brand">
-            <div class="fb-logo">
-                <img src="uploads/kodex_logo_web.png" alt="Kodex logo" width="28" height="28" loading="lazy" decoding="async">
-                <span class="fb-name">KODEX<span>.</span></span>
-            </div>
-            <p>ERP and business systems for Sri Lankan businesses. BusinessX — powered by ERPNext. Supported island-wide in Sinhala and English, with remote setup for businesses overseas.</p>
-        </div>
-        <div class="footer-col">
-            <h3>Solutions</h3>
-            <nav>
-                <a href="erp-software-sri-lanka.html">ERP Software Sri Lanka</a>
-                <a href="erpnext-implementation-sri-lanka.html">ERPNext Implementation</a>
-                <a href="accounting-software-sri-lanka.html">Accounting Software</a>
-                <a href="payroll-software-sri-lanka.html">Payroll Software</a>
-                <a href="fleet-management-sri-lanka.html">Fleet Management</a>
-                <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Fitnessx — Gym Software</a>
-            </nav>
-        </div>
-        <div class="footer-col">
-            <h3>Industries &amp; guides</h3>
-            <nav>
-                <a href="bakery-restaurant-pos-sri-lanka.html">Bakery &amp; Restaurant POS</a>
-                <a href="distribution-erp-sri-lanka.html">Distribution &amp; Water Bottling</a>
-                <a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP, QuickBooks</a>
-                <a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai &amp; UAE</a>
-                <a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a>
-                <a href="blog.html">Blog</a>
-                <a href="index.html#pricing">Pricing</a>
-                <a href="index.html#faq">FAQ</a>
-            </nav>
-        </div>
-        <div class="footer-col">
-            <h3>Contact</h3>
-            <p class="fc-text">No 183, 3rd Floor,<br>Wijaya Mawatha, Peellawatta,<br>Andiambalama 11558, Sri Lanka</p>
-            <p class="fc-text" style="margin-top:8px;"><a href="tel:+94768611160">+94 76 861 1160</a><br><a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></p>
-        </div>
+        <div><a href="index.html" class="nav-logo"><img src="uploads/kodex_logo_web.png" alt="" width="34" height="34" loading="lazy">Kodex</a>
+            <p>ERP and business systems for Sri Lankan businesses. BusinessX, powered by ERPNext. Supported island-wide in Sinhala and English, with remote setup for businesses overseas.</p></div>
+        <div><h3>Solutions</h3><nav aria-label="Solutions">
+            <a href="erp-software-sri-lanka.html">ERP software Sri Lanka</a><a href="erpnext-implementation-sri-lanka.html">ERPNext implementation</a><a href="accounting-software-sri-lanka.html">Accounting software</a><a href="payroll-software-sri-lanka.html">Payroll software</a><a href="fleet-management-sri-lanka.html">Fleet management</a><a href="https://fitnessx.lk/" target="_blank" rel="noopener">Fitnessx gym software</a></nav></div>
+        <div><h3>Industries and guides</h3><nav aria-label="Industries and guides">
+            <a href="bakery-restaurant-pos-sri-lanka.html">Bakery and restaurant POS</a><a href="distribution-erp-sri-lanka.html">Distribution and water bottling</a><a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP, QuickBooks</a><a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai and UAE</a><a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a><a href="blog.html">Guides</a><a href="index.html#faq">FAQ</a></nav></div>
+        <div><h3>Contact</h3><p>No 183, 3rd Floor,<br>Wijaya Mawatha, Peellawatta,<br>Andiambalama 11558, Sri Lanka</p>
+            <nav aria-label="Contact" style="margin-top:10px"><a href="tel:+94768611160">+94 76 861 1160</a><a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></nav></div>
     </div>
-    <div class="footer-bottom">
-        <span>© 2026 Kodex Business Solutions. All Rights Reserved.</span>
-        <span>ERPNext is open-source software by Frappe Technologies (GPL v3). Kodex is an independent implementer.</span>
-    </div>
+    <div class="footer-bottom"><span>© 2026 Kodex Business Solutions</span><span>ERPNext is open-source software by Frappe Technologies (GPL v3). Kodex is an independent implementer.</span></div>
 </footer>
 
+<script src="assets/tools.js" defer></script>
 <script src="assets/site.js" defer></script>
-
 </body>
 </html>

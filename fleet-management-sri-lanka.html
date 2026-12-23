@@ -30,123 +30,94 @@
 
     <link rel="icon" type="image/x-icon" href="uploads/kodex_favicon.ico">
     <link rel="apple-touch-icon" href="uploads/kodex_logo_web.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <script>document.documentElement.className+=' js'</script>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap"></noscript>
+    <link rel="preload" href="assets/fonts/yaldevi-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
 <a href="#main" class="skip-link">Skip to main content</a>
 
 <header>
     <div class="nav">
-        <a href="index.html" class="nav-logo" aria-label="Kodex — home">
-            <img src="uploads/kodex_logo_web.png" alt="Kodex logo" width="32" height="32" loading="eager" decoding="async">
-            <span class="nav-logo-text">KODEX<span>.</span></span>
-        </a>
-        <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html" class="nav-logo" aria-label="Kodex home"><img src="uploads/kodex_logo_web.png" alt="" width="34" height="34">Kodex</a>
+        <nav class="nav-links" aria-label="Main">
             <div class="nav-dd active">
-                <button type="button" class="nav-dd-btn" aria-expanded="false">Solutions <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                <div class="nav-dd-menu"><a href="erp-software-sri-lanka.html"><strong>ERP Software</strong><span>Inventory, POS, manufacturing</span></a><a href="erpnext-implementation-sri-lanka.html"><strong>ERPNext Implementation</strong><span>Setup, migration, hosting, support</span></a><a href="accounting-software-sri-lanka.html"><strong>Accounting</strong><span>VAT, SSCL, IRD-ready books</span></a><a href="payroll-software-sri-lanka.html"><strong>Payroll</strong><span>EPF/ETF, PAYE, attendance</span></a><a href="fleet-management-sri-lanka.html"><strong>Fleet Management</strong><span>Fuel, maintenance, trips</span></a></div>
+                <button type="button" class="nav-dd-btn" aria-expanded="false">Solutions <svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5"/></svg></button>
+                <div class="nav-dd-menu"><a href="erp-software-sri-lanka.html"><strong>ERP software</strong><span>Inventory, POS, manufacturing</span></a><a href="erpnext-implementation-sri-lanka.html"><strong>ERPNext implementation</strong><span>Setup, migration, support</span></a><a href="accounting-software-sri-lanka.html"><strong>Accounting</strong><span>VAT, SSCL and multi-currency</span></a><a href="payroll-software-sri-lanka.html"><strong>Payroll</strong><span>EPF, ETF and APIT</span></a><a href="fleet-management-sri-lanka.html"><strong>Fleet management</strong><span>Fuel, service and cost per km</span></a></div>
             </div>
             <div class="nav-dd">
-                <button type="button" class="nav-dd-btn" aria-expanded="false">Industries <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-                <div class="nav-dd-menu"><a href="https://fitnessx.lk/" target="_blank" rel="noopener"><strong>Gyms &amp; Fitness</strong><span>Fitnessx — gym software ↗</span></a><a href="bakery-restaurant-pos-sri-lanka.html"><strong>Bakery &amp; Restaurant</strong><span>POS, recipes, daily stock</span></a><a href="distribution-erp-sri-lanka.html"><strong>Distribution &amp; Water</strong><span>Routes, van stock, empties</span></a><a href="distribution-erp-sri-lanka.html#multi-company"><strong>Multi-company Groups</strong><span>Separate books, group reports</span></a></div>
+                <button type="button" class="nav-dd-btn" aria-expanded="false">Industries <svg width="11" height="8" viewBox="0 0 11 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5l4.5 4.5L10 1.5"/></svg></button>
+                <div class="nav-dd-menu"><a href="https://fitnessx.lk/" target="_blank" rel="noopener"><strong>Gyms and fitness</strong><span>Fitnessx, our gym software</span></a><a href="bakery-restaurant-pos-sri-lanka.html"><strong>Bakeries and restaurants</strong><span>POS and daily reconciliation</span></a><a href="distribution-erp-sri-lanka.html"><strong>Distribution and bottling</strong><span>Routes, van stock, empties</span></a><a href="distribution-erp-sri-lanka.html#multi-company"><strong>Groups of companies</strong><span>One system, separate books</span></a></div>
             </div>
             <a href="index.html#pricing">Pricing</a>
-            <a href="blog.html">Blog</a>
-            <a href="index.html#contact" class="nav-cta">Book a Free Demo</a>
+            <a href="blog.html">Guides</a>
+            <a href="index.html#contact" class="nav-cta">Book a free demo</a>
         </nav>
-        <button class="burger" aria-label="Open menu" onclick="toggleMenu()">
-            <span></span><span></span><span></span>
-        </button>
+        <button type="button" class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav"><span></span><span></span><span></span></button>
     </div>
-    <nav class="mobile-nav" id="mobileNav">
+    <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
         <p class="mnav-h">Solutions</p>
-        <a href="erp-software-sri-lanka.html" onclick="toggleMenu()">ERP Software</a>
-        <a href="erpnext-implementation-sri-lanka.html" onclick="toggleMenu()">ERPNext Implementation</a>
-        <a href="accounting-software-sri-lanka.html" onclick="toggleMenu()">Accounting</a>
-        <a href="payroll-software-sri-lanka.html" onclick="toggleMenu()">Payroll</a>
-        <a href="fleet-management-sri-lanka.html" onclick="toggleMenu()">Fleet Management</a>
+        <a href="erp-software-sri-lanka.html">ERP software</a>
+        <a href="erpnext-implementation-sri-lanka.html">ERPNext implementation</a>
+        <a href="accounting-software-sri-lanka.html">Accounting</a>
+        <a href="payroll-software-sri-lanka.html">Payroll</a>
+        <a href="fleet-management-sri-lanka.html">Fleet management</a>
         <p class="mnav-h">Industries</p>
-        <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Gyms &amp; Fitness</a>
-        <a href="bakery-restaurant-pos-sri-lanka.html" onclick="toggleMenu()">Bakery &amp; Restaurant</a>
-        <a href="distribution-erp-sri-lanka.html" onclick="toggleMenu()">Distribution &amp; Water</a>
-        <a href="distribution-erp-sri-lanka.html#multi-company" onclick="toggleMenu()">Multi-company Groups</a>
+        <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Gyms and fitness</a>
+        <a href="bakery-restaurant-pos-sri-lanka.html">Bakeries and restaurants</a>
+        <a href="distribution-erp-sri-lanka.html">Distribution and bottling</a>
+        <a href="distribution-erp-sri-lanka.html#multi-company">Groups of companies</a>
         <p class="mnav-h">Company</p>
-        <a href="index.html#pricing" onclick="toggleMenu()">Pricing</a>
-        <a href="blog.html" onclick="toggleMenu()">Blog</a>
-        <a href="index.html#contact" onclick="toggleMenu()">Book a Free Demo</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="blog.html">Guides</a>
+        <a href="index.html#contact" class="nav-cta">Book a free demo</a>
     </nav>
 </header>
 
 <main id="main">
 
-<!-- ── PAGE HERO ── -->
-<div class="page-hero">
-    <div class="crumbs"><a href="index.html">Home</a><span>›</span><span>Fleet Management Software Sri Lanka</span></div>
-    <h1>Fleet management software for <em>Sri Lankan businesses.</em></h1>
+<div class="page-hero navy">
+<nav aria-label="Breadcrumb" class="crumbs"><a href="index.html">Home</a><span>/</span><span>Fleet Management Software Sri Lanka</span></nav>
+<div class="with-tool">
+<div>
+<h1>Fleet management software for Sri Lankan businesses</h1>
     <p class="lede">Kodex builds custom fleet management systems that give you complete control over every vehicle — fuel logs, vehicle maintenance scheduling, driver records, trip history and true cost-per-kilometre reporting. Trusted by transport, logistics and service businesses across Sri Lanka.</p>
-    <div style="display:flex; flex-wrap:wrap; gap:12px;">
-        <a href="index.html#contact" class="btn-dark">Book a Free Fleet Audit
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-        <a href="https://wa.me/94768611160" target="_blank" rel="noopener" class="btn-line">WhatsApp 076 861 1160</a>
+    <div class="btns">
+        <a href="index.html#contact" class="btn-dark">Book a free fleet audit <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
+        <a href="https://wa.me/94768611160" target="_blank" rel="noopener" class="btn-line">WhatsApp +94 76 861 1160</a>
     </div>
 </div>
+<div><div data-tool="fleet"><div class="tool-card"><strong class="th">What one lorry costs you per km</strong><p>Put in last month's figures for one vehicle.</p><div class="odo"><b>Rs. 81.25</b><span>per km</span></div><div class="stack-bar"><i style="flex-basis:47.30769230769231%;background:#093655"></i><i style="flex-basis:14.615384615384617%;background:#eda63b"></i><i style="flex-basis:5.384615384615385%;background:#8fa6b5"></i><i style="flex-basis:32.69230769230769%;background:#1fe3c0"></i></div><div class="keyline"><span><i style="background:#093655"></i>Fuel 47%</span><span><i style="background:#eda63b"></i>Repairs 15%</span><span><i style="background:#8fa6b5"></i>Insurance 5%</span><span><i style="background:#1fe3c0"></i>Driver 33%</span></div><div class="ctrl two" style="margin:20px 0 0"><label class="field" for="fkm">Distance (km)<input type="number" id="fkm" min="0" value="3200" inputmode="decimal"></label><label class="field" for="fl">Fuel (litres)<input type="number" id="fl" min="0" value="410" inputmode="decimal"></label><label class="field" for="fp">Fuel price (Rs. a litre)<input type="number" id="fp" min="0" value="300" inputmode="decimal"></label><label class="field" for="fm">Repairs and tyres (Rs.)<input type="number" id="fm" min="0" value="38000" inputmode="decimal"></label><label class="field" for="fi">Insurance and licence (Rs.)<input type="number" id="fi" min="0" value="14000" inputmode="decimal"></label><label class="field" for="fd">Driver (Rs.)<input type="number" id="fd" min="0" value="85000" inputmode="decimal"></label></div><p class="verdict" aria-live="polite"><b>7.8 km a litre.</b> The system works this out at every fill-up and warns you when it drops.</p></div></div><p class="tool-note">Sample figures. Replace them with your own; nothing is sent to us.</p></div>
+</div>
+</div>
 
-<!-- ── FEATURES ── -->
-<section class="section" style="padding-top:50px;">
-    <div class="section-max">
-        <div style="max-width:640px; margin-bottom:44px;" class="reveal">
-            <p class="s-eyebrow">What we track</p>
+<section class="section">
+    <div>
+        <div class="head">
             <h2 class="s-h2">Every vehicle. Every kilometre. Every rupee.</h2>
             <p class="s-p">Most Sri Lankan businesses manage their fleet on spreadsheets — missing maintenance intervals, overpaying for fuel and unable to see the true cost of running each vehicle. Our systems change that.</p>
         </div>
         <div class="card-grid cols-3">
-            <div class="info-card reveal">
-                <div class="ic-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22h12"></path><path d="M4 9h10V4H4z"></path><path d="M4 22V4"></path><path d="M14 22V11a2 2 0 012-2h0a2 2 0 012 2v2a2 2 0 002 2h0a2 2 0 002-2V8l-4-4"></path></svg>
-                </div>
+            <div class="info-card">
                 <h3>Fuel Log Management</h3>
                 <p>Record every fill-up with date, quantity, cost and odometer reading. Track consumption per vehicle, flag anomalies and generate monthly fuel cost reports by vehicle, driver or department.</p>
             </div>
-            <div class="info-card reveal reveal-d1">
-                <div class="ic-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"></path></svg>
-                </div>
+            <div class="info-card">
                 <h3>Vehicle Maintenance Scheduling</h3>
                 <p>Service reminders by mileage or calendar date, full maintenance history per vehicle, parts and labour cost tracking. Never miss a service interval or roadworthiness inspection again.</p>
             </div>
-            <div class="info-card reveal reveal-d2">
-                <div class="ic-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
-                </div>
+            <div class="info-card">
                 <h3>Driver Management</h3>
                 <p>Assign drivers to vehicles, track licence expiry and renewal dates, log incidents and monitor driver behaviour. Complete driver history linked to every trip and fuel record.</p>
             </div>
-            <div class="info-card reveal">
-                <div class="ic-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"></rect><path d="M16 8h4l3 5v3h-7V8z"></path><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
-                </div>
+            <div class="info-card">
                 <h3>Trip Logs &amp; Odometer Tracking</h3>
                 <p>Log every journey with start and end odometer, route, purpose and driver. Automated mileage summaries for tax compliance, billing and usage reporting across departments.</p>
             </div>
-            <div class="info-card reveal reveal-d1">
-                <div class="ic-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
-                </div>
+            <div class="info-card">
                 <h3>Compliance &amp; Licence Tracking</h3>
                 <p>Insurance renewal alerts, revenue licence expiry, emission test schedules and roadworthiness records — all centralised with automated reminders before deadlines are missed.</p>
             </div>
-            <div class="info-card reveal reveal-d2">
-                <div class="ic-icon">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                </div>
+            <div class="info-card">
                 <h3>Cost Per KM Reporting</h3>
                 <p>See the true operating cost of every vehicle — fuel, maintenance, tyres and insurance combined. Identify your most efficient assets and make data-driven fleet investment decisions.</p>
             </div>
@@ -154,56 +125,44 @@
     </div>
 </section>
 
-<!-- ── EXPERIENCE ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max">
-        <div style="border:1px solid var(--line); border-radius:16px; padding:44px 40px; background:var(--soft);" class="reveal">
-            <div style="max-width:720px;">
-                <p class="s-eyebrow">Our experience</p>
-                <h2 class="s-h2" style="font-size:1.6rem;">Experienced fleet management solution providers in Sri Lanka.</h2>
-                <p class="s-p" style="max-width:none; margin-bottom:18px;">Kodex has delivered fleet management solutions to transport, logistics, construction and service businesses across Sri Lanka. From small owner-operated fleets to large multi-depot operations, we understand the real challenges — fuel accountability, unplanned breakdowns, driver compliance and the cost-visibility gap that spreadsheets can never close.</p>
-                <p class="s-p" style="max-width:none; margin-bottom:18px;">Our systems are built on open-source platforms (ERPNext / Frappe and custom Laravel) and integrate with GPS tracking devices, biometric systems and your existing ERP or accounting software. Cloud or on-premise — your choice.</p>
+<section class="section navy"><div><div>
+                <h2 class="s-h2">Experienced fleet management solution providers in Sri Lanka.</h2>
+                <p class="s-p">Kodex has delivered fleet management solutions to transport, logistics, construction and service businesses across Sri Lanka. From small owner-operated fleets to large multi-depot operations, we understand the real challenges — fuel accountability, unplanned breakdowns, driver compliance and the cost-visibility gap that spreadsheets can never close.</p>
+                <p class="s-p">Our systems are built on open-source platforms (ERPNext / Frappe and custom Laravel) and integrate with GPS tracking devices, biometric systems and your existing ERP or accounting software. Cloud or on-premise — your choice.</p>
                 <ul class="feat-list">
-                    <li><span class="feat-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#23D3AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>Fuel anomaly detection</strong> — automated alerts when consumption exceeds expected rates per vehicle</span></li>
-                    <li><span class="feat-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#23D3AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>GPS integration</strong> — pull live location and route data from leading Sri Lankan GPS providers</span></li>
-                    <li><span class="feat-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#23D3AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>ERP integration</strong> — fleet costs flow directly into your accounting and cost centres</span></li>
-                    <li><span class="feat-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="#23D3AD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span><strong>Mobile-friendly</strong> — drivers log trips and fuel from any phone, no app install required</span></li>
+                    <li><span><strong>Fuel anomaly detection</strong> — automated alerts when consumption exceeds expected rates per vehicle</span></li>
+                    <li><span><strong>GPS integration</strong> — pull live location and route data from leading Sri Lankan GPS providers</span></li>
+                    <li><span><strong>ERP integration</strong> — fleet costs flow directly into your accounting and cost centres</span></li>
+                    <li><span><strong>Mobile-friendly</strong> — drivers log trips and fuel from any phone, no app install required</span></li>
                 </ul>
-                <a href="index.html#contact" class="btn-dark">Talk to a Fleet Specialist</a>
+                <a href="index.html#contact" class="btn-dark">Talk to a fleet specialist <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a>
             </div>
-        </div>
-    </div>
+</div>
 </section>
 
-<!-- ── FAQ ── -->
-<section class="section" style="padding-top:0;">
-    <div class="section-max" style="max-width:780px;">
-        <div class="reveal">
-            <p class="s-eyebrow">Fleet FAQ</p>
-            <h2 class="s-h2">Common fleet management questions.</h2>
-        </div>
-        <div class="faq-list">
-            <details class="faq-item reveal" open>
+<section class="section">
+    <div class="faq"><h2 class="s-h2">Common fleet management questions.</h2><div class="faq-list">
+            <details class="faq-item" open>
                 <summary>What does fleet management software cost in Sri Lanka?</summary>
                 <p>Kodex fleet management systems start from USD 65/month (≈ LKR 20,000) depending on fleet size and modules required. Because we build on open-source platforms there are no per-vehicle license fees. Contact us for a fixed-price proposal after a free fleet audit.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Can the system detect fuel theft or siphoning?</summary>
                 <p>Yes. By cross-referencing odometer readings with fuel fill-up logs, the system flags vehicles consuming more fuel per kilometre than expected — a common indicator of siphoning or misuse. Automated alerts notify fleet managers when anomalies are detected.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Does the fleet software send maintenance reminders?</summary>
                 <p>Yes. Service reminders are triggered by mileage intervals (e.g. every 5,000 km) or fixed calendar dates — whichever comes first. The system tracks each vehicle's complete maintenance history, upcoming services and cumulative repair costs.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Can it integrate with GPS tracking devices?</summary>
                 <p>Yes — we integrate with GPS tracking APIs to pull live location data, route history and idle-time reports directly into the fleet management dashboard. We work with the leading GPS providers operating in Sri Lanka.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Is the system cloud-based or on-premise?</summary>
                 <p>We deploy both. Cloud-based systems are accessible from any device and are ideal for businesses with vehicles spread across multiple sites in Sri Lanka. On-premise is available for businesses with strict data policies. Many clients use cloud with automated local backups.</p>
             </details>
-            <details class="faq-item reveal">
+            <details class="faq-item">
                 <summary>Can fleet costs link to our accounting or ERP system?</summary>
                 <p>Yes — if you're on ERPNext, fleet costs (fuel, maintenance, tyres, insurance) integrate directly with your chart of accounts, cost centres and P&amp;L. For other accounting platforms we build automated export integrations.</p>
             </details>
@@ -211,66 +170,25 @@
     </div>
 </section>
 
-<!-- ── CTA ── -->
-<section class="section" style="padding-top:0;">
-    <div class="cta-band reveal">
-        <h2>Get a free fleet management audit.</h2>
-        <p>We'll assess your current fleet size, pain points and processes — and show you exactly what a custom system would look like for your business. No obligation.</p>
-        <a href="index.html#contact" class="btn-aqua">Book Your Free Audit
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-        </a>
-    </div>
-</section>
+<section class="cta-band"><div><h2>Get a free fleet management audit.</h2><p>We'll assess your current fleet size, pain points and processes — and show you exactly what a custom system would look like for your business. No obligation.</p></div><a href="index.html#contact" class="btn-aqua">Book your free audit <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 7h14M10 1.5L15.5 7 10 12.5"/></svg></a></section>
 
 </main>
 
-<!-- ── FOOTER ── -->
 <footer>
     <div class="footer-inner">
-        <div class="footer-brand">
-            <div class="fb-logo">
-                <img src="uploads/kodex_logo_web.png" alt="Kodex logo" width="28" height="28" loading="lazy" decoding="async">
-                <span class="fb-name">KODEX<span>.</span></span>
-            </div>
-            <p>ERP and business systems for Sri Lankan businesses. BusinessX — powered by ERPNext. Supported island-wide in Sinhala and English, with remote setup for businesses overseas.</p>
-        </div>
-        <div class="footer-col">
-            <h3>Solutions</h3>
-            <nav>
-                <a href="erp-software-sri-lanka.html">ERP Software Sri Lanka</a>
-                <a href="erpnext-implementation-sri-lanka.html">ERPNext Implementation</a>
-                <a href="accounting-software-sri-lanka.html">Accounting Software</a>
-                <a href="payroll-software-sri-lanka.html">Payroll Software</a>
-                <a href="fleet-management-sri-lanka.html">Fleet Management</a>
-                <a href="https://fitnessx.lk/" target="_blank" rel="noopener">Fitnessx — Gym Software</a>
-            </nav>
-        </div>
-        <div class="footer-col">
-            <h3>Industries &amp; guides</h3>
-            <nav>
-                <a href="bakery-restaurant-pos-sri-lanka.html">Bakery &amp; Restaurant POS</a>
-                <a href="distribution-erp-sri-lanka.html">Distribution &amp; Water Bottling</a>
-                <a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP, QuickBooks</a>
-                <a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai &amp; UAE</a>
-                <a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a>
-                <a href="blog.html">Blog</a>
-                <a href="index.html#pricing">Pricing</a>
-                <a href="index.html#faq">FAQ</a>
-            </nav>
-        </div>
-        <div class="footer-col">
-            <h3>Contact</h3>
-            <p class="fc-text">No 183, 3rd Floor,<br>Wijaya Mawatha, Peellawatta,<br>Andiambalama 11558, Sri Lanka</p>
-            <p class="fc-text" style="margin-top:8px;"><a href="tel:+94768611160">+94 76 861 1160</a><br><a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></p>
-        </div>
+        <div><a href="index.html" class="nav-logo"><img src="uploads/kodex_logo_web.png" alt="" width="34" height="34" loading="lazy">Kodex</a>
+            <p>ERP and business systems for Sri Lankan businesses. BusinessX, powered by ERPNext. Supported island-wide in Sinhala and English, with remote setup for businesses overseas.</p></div>
+        <div><h3>Solutions</h3><nav aria-label="Solutions">
+            <a href="erp-software-sri-lanka.html">ERP software Sri Lanka</a><a href="erpnext-implementation-sri-lanka.html">ERPNext implementation</a><a href="accounting-software-sri-lanka.html">Accounting software</a><a href="payroll-software-sri-lanka.html">Payroll software</a><a href="fleet-management-sri-lanka.html">Fleet management</a><a href="https://fitnessx.lk/" target="_blank" rel="noopener">Fitnessx gym software</a></nav></div>
+        <div><h3>Industries and guides</h3><nav aria-label="Industries and guides">
+            <a href="bakery-restaurant-pos-sri-lanka.html">Bakery and restaurant POS</a><a href="distribution-erp-sri-lanka.html">Distribution and water bottling</a><a href="erpnext-vs-odoo-sap-quickbooks.html">ERPNext vs Odoo, SAP, QuickBooks</a><a href="erpnext-implementation-dubai-uae.html">ERPNext for Dubai and UAE</a><a href="erpnext-implementation-singapore.html">ERPNext for Singapore</a><a href="blog.html">Guides</a><a href="index.html#faq">FAQ</a></nav></div>
+        <div><h3>Contact</h3><p>No 183, 3rd Floor,<br>Wijaya Mawatha, Peellawatta,<br>Andiambalama 11558, Sri Lanka</p>
+            <nav aria-label="Contact" style="margin-top:10px"><a href="tel:+94768611160">+94 76 861 1160</a><a href="https://wa.me/94768611160" target="_blank" rel="noopener">WhatsApp</a><a href="mailto:accounts@kodex.lk">accounts@kodex.lk</a></nav></div>
     </div>
-    <div class="footer-bottom">
-        <span>© 2026 Kodex Business Solutions. All Rights Reserved.</span>
-        <span>ERPNext is open-source software by Frappe Technologies (GPL v3). Kodex is an independent implementer.</span>
-    </div>
+    <div class="footer-bottom"><span>© 2026 Kodex Business Solutions</span><span>ERPNext is open-source software by Frappe Technologies (GPL v3). Kodex is an independent implementer.</span></div>
 </footer>
 
+<script src="assets/tools.js" defer></script>
 <script src="assets/site.js" defer></script>
-
 </body>
 </html>
