@@ -95,6 +95,12 @@ a:hover>svg{transform:translateX(4px)}
 .page-hero{background:var(--navy);color:#fff;padding:clamp(28px,4vw,52px) var(--gut) clamp(56px,7vw,96px)}
 .page-hero h1{font-size:clamp(2.3rem,4.7vw,3.75rem);max-width:17ch}
 .page-hero .lede{font-size:1.1875rem;color:var(--soft-on-navy);max-width:56ch;margin-top:22px;text-wrap:pretty}
+/* each product's hero takes the light of its hour on the homepage */
+.dawn,.morning,.noon,.dusk{--soft-on-navy:#e6eff5}
+.page-hero.dawn{background:linear-gradient(#17315f,#7a4a78)}
+.page-hero.morning{background:linear-gradient(#093f68,#11658c)}
+.page-hero.noon{background:linear-gradient(#0a5788,#0e6880)}
+.page-hero.dusk{background:linear-gradient(#232a5c,#8a4668)}
 .crumbs{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:.95rem;color:var(--soft-on-navy);margin-bottom:clamp(28px,4vw,48px)}
 .crumbs a{text-decoration:underline;text-underline-offset:3px}.crumbs a:hover{color:#fff}
 .with-tool{display:grid;gap:48px}

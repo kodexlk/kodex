@@ -37,7 +37,7 @@
     ['tea', 'Milk tea', 'කිරි තේ', 100, 0, 34, 0]
   ];
   tools.till = el => {
-    const cart = { 0: 2, 1: 1, 5: 2 }, day = { sales: 79350, cost: 27900, flour: 41.3, no: 418 }, FLOAT = 5000;
+    const cart = { 0: 2, 1: 1, 5: 2 }, day = { sales: 10280, cost: 3615, flour: 41.3, no: 418 }, FLOAT = 5000;
     const stock = menu.map(m => m[6]), books = $('[data-books]');
     el.innerHTML = `<div class="device"><div class="keys">${menu.map((m, i) => `<button type="button" class="key" data-i="${i}" aria-label="Add ${m[1]}, Rs. ${m[3]}"><svg viewBox="0 0 120 72" aria-hidden="true">${art[m[0]]}</svg><b>${m[1]}</b><span lang="si">${m[2]}</span><em>Rs. ${m[3]} <i></i></em></button>`).join('')}</div>
       <div class="tbar"><b aria-live="polite"></b><button type="button" class="ghost">Clear</button><button type="button" class="print">Print bill</button></div></div><div class="bill paper"></div>`;
