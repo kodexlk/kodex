@@ -1,4 +1,5 @@
-// Kodex working tools: till, salary slip, tax invoice, W-Tally, fleet cost, empties.
+// Kodex working tools: till (four businesses), fuel check, part finder, gym check-in and renewals,
+// salary slip, tax invoice, evening count, fleet cost, empties.
 // Each renders into an element with data-tool="name". All shop data is sample data.
 {
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -27,47 +28,131 @@
     cake: '<path d="M18 36L82 18L102 34V56L36 64L18 54Z" fill="#c9782a"/><path d="M18 36L36 44V64L18 54Z" fill="#e8b04f"/><path d="M36 44L102 34V56L36 64Z" fill="#f8d983"/><path d="M18 36L82 18L102 34L36 44Z" fill="#b5651d"/><path d="M28 36L80 21L88 27L40 39Z" fill="#cf8436"/><g fill="#e8b650"><circle cx="52" cy="53" r="1.8"/><circle cx="68" cy="47" r="1.6"/><circle cx="82" cy="50" r="1.8"/><circle cx="92" cy="43" r="1.4"/></g>',
     tea: '<ellipse cx="58" cy="62" rx="36" ry="7" fill="#ccd7dd"/><path d="M84 28Q104 26 101 40T82 50" stroke="#093655" stroke-width="5" fill="none"/><path d="M30 22H86Q86 52 72 61H44Q30 52 30 22Z" fill="#fff" stroke="#093655" stroke-width="3"/><ellipse cx="58" cy="23" rx="27" ry="7" fill="#b9733c" stroke="#093655" stroke-width="3"/><path d="M42 22Q54 18 66 21" stroke="#e0a878" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M33 40Q58 48 83 40" stroke="#1fe3c0" stroke-width="4" fill="none"/>'
   };
-  // [picture, English, Sinhala, price incl. VAT, flour kg, ingredient cost, in stock]
-  const menu = [
-    ['fish', 'Fish bun', 'මාළු පාන්', 120, .055, 46, 38],
-    ['croc', 'Kimbula banis', 'කිඹුලා බනිස්', 100, .06, 31, 26],
-    ['seeni', 'Seeni sambol bun', 'සීනි සම්බල් බනිස්', 110, .06, 40, 31],
-    ['roll', 'Fish roll', 'මාළු රෝල්ස්', 130, .04, 52, 44],
-    ['cake', 'Butter cake', 'බටර් කේක්', 150, .03, 61, 18],
-    ['tea', 'Milk tea', 'කිරි තේ', 100, 0, 34, 0]
-  ];
+  Object.assign(art, {
+    fuel: '<rect x="34" y="12" width="36" height="52" rx="5" fill="#c8322b"/><rect x="40" y="18" width="24" height="16" rx="2" fill="#fff"/><path d="M70 28Q90 30 86 46T94 56" fill="none" stroke="#16202a" stroke-width="5"/><path d="M52 40Q60 50 52 56Q44 50 52 40Z" fill="#ffd07a"/><rect x="28" y="62" width="48" height="6" rx="2" fill="#16202a"/>',
+    toll: '<rect x="26" y="20" width="26" height="44" rx="3" fill="#093655"/><rect x="31" y="26" width="16" height="13" fill="#8fdcee"/><path d="M52 40L106 26V33L52 47Z" fill="#fff" stroke="#16202a" stroke-width="1.5"/><path d="M62 37l9-2v7l-9 2zM80 33l9-2v7l-9 2z" fill="#c8322b"/>',
+    batta: '<rect x="22" y="20" width="76" height="38" rx="4" fill="#0a6f5e"/><rect x="27" y="25" width="66" height="28" rx="2" fill="#1fe3c0"/><circle cx="60" cy="39" r="10" fill="#0a6f5e"/><circle cx="60" cy="39" r="5" fill="#fff"/>',
+    park: '<rect x="36" y="8" width="48" height="48" rx="8" fill="#0b7f8f"/><path d="M52 46V18H64Q74 18 74 28T64 38H56" fill="none" stroke="#fff" stroke-width="7"/><rect x="57" y="56" width="6" height="12" fill="#5d6a73"/>',
+    tyre: '<circle cx="60" cy="37" r="31" fill="#1a242c"/><circle cx="60" cy="37" r="19" fill="#b8c6cf"/><circle cx="60" cy="37" r="6" fill="#1a242c"/><g stroke="#1a242c" stroke-width="4"><path d="M60 20v9M60 45v9M43 37h9M68 37h9"/></g>',
+    oil: '<path d="M38 20H70L84 32V64Q84 68 80 68H40Q36 68 36 64V24Z" fill="#eda63b"/><rect x="44" y="8" width="16" height="12" rx="2" fill="#16202a"/><rect x="42" y="36" width="36" height="22" rx="2" fill="#fff"/><path d="M60 39Q68 49 60 55Q52 49 60 39Z" fill="#c9782a"/>',
+    pads: '<path d="M20 46Q24 18 56 16L58 32Q40 34 36 50Z" fill="#5d6a73"/><path d="M24 44Q29 23 54 21L55 29Q37 32 33 47Z" fill="#c9782a"/><path d="M100 46Q96 18 64 16L62 32Q80 34 84 50Z" fill="#5d6a73"/><path d="M96 44Q91 23 66 21L65 29Q83 32 87 47Z" fill="#c9782a"/><rect x="42" y="50" width="36" height="14" rx="2" fill="#093655"/>',
+    filter: '<rect x="38" y="14" width="44" height="50" rx="7" fill="#c8322b"/><rect x="38" y="28" width="44" height="18" fill="#fff"/><path d="M46 14v-4h28v4" fill="#5d6a73"/><path d="M46 52v8M54 52v8M62 52v8M70 52v8" stroke="#8f1f1a" stroke-width="3"/>',
+    batt: '<rect x="22" y="22" width="76" height="42" rx="4" fill="#16202a"/><rect x="32" y="14" width="12" height="9" fill="#c8322b"/><rect x="76" y="14" width="12" height="9" fill="#8fa6b5"/><rect x="28" y="34" width="64" height="22" fill="#1fe3c0"/><path d="M62 35L52 47h8l-3 8 11-12h-8z" fill="#093655"/>',
+    plug: '<g transform="rotate(-24 60 36)"><rect x="54" y="2" width="12" height="10" fill="#8fa6b5"/><rect x="51" y="12" width="18" height="22" rx="3" fill="#fff" stroke="#b8c6cf" stroke-width="2"/><rect x="46" y="34" width="28" height="11" fill="#5d6a73"/><rect x="52" y="45" width="16" height="16" fill="#b8c6cf"/><path d="M52 50h16M52 55h16" stroke="#5d6a73" stroke-width="2"/><path d="M60 61v5M66 61v9h-9" stroke="#16202a" stroke-width="3" fill="none"/></g>',
+    bulb: '<path d="M30 36Q30 12 56 12Q80 12 80 36T56 60Q30 60 30 36Z" fill="#ffe3a0"/><path d="M40 36Q42 22 55 20" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="78" y="22" width="16" height="28" rx="3" fill="#5d6a73"/><rect x="94" y="28" width="9" height="5" fill="#16202a"/><rect x="94" y="39" width="9" height="5" fill="#16202a"/>'
+  });
+  const card = (n, c, t) => `<rect x="24" y="10" width="72" height="52" rx="7" fill="${c}"/><path d="M24 24H96V32H24Z" fill="#fff" opacity=".25"/><text x="60" y="54" text-anchor="middle" font-family="Yaldevi" font-weight="700" font-size="24" fill="${t}">${n}</text>`;
+  Object.assign(art, { g1: card('30', '#1fe3c0', '#062840'), g3: card('90', '#0b7f8f', '#fff'), g12: card('365', '#093655', '#fff'), stu: card('30', '#eda63b', '#062840'), duo: card('x2', '#c8322b', '#fff'), day1: card('1', '#ccd7dd', '#062840') });
+
+  const vatIn = t => t - t / (1 + RATE.vat), rs = v => 'Rs. ' + n0(v), cnt = (v, one, many) => v + ' ' + (v === 1 ? one : many);
+  // One till, four businesses. item: [picture, English, Sinhala, price, cost, in stock (null = not counted), amount used]
+  const shops = {
+    bakery: {
+      name: 'Sample Bakery', no: 'Bill ', print: 'Print bill', empty: 'Tap an item to start a bill', none: 'No open bill', vat: true, cart: { 0: 2, 1: 1, 5: 2 },
+      day: { sales: 10280, cost: 3615, used: 41.3, no: 418 },
+      menu: [['fish', 'Fish bun', 'මාළු පාන්', 120, 46, 38, .055], ['croc', 'Kimbula banis', 'කිඹුලා බනිස්', 100, 31, 26, .06], ['seeni', 'Seeni sambol bun', 'සීනි සම්බල් බනිස්', 110, 40, 31, .06], ['roll', 'Fish roll', 'මාළු රෝල්ස්', 130, 52, 44, .04], ['cake', 'Butter cake', 'බටර් කේක්', 150, 61, 18, .03], ['tea', 'Milk tea', 'කිරි තේ', 100, 34, null, 0]],
+      books: (d, t) => [['Flour in the store', n2(d.used - t.used) + ' kg', '− ' + n0(t.used * 1000) + ' g, by recipe'], ['Cash drawer', rs(5000 + d.sales + t.tot), '+ ' + rs(t.tot) + ' from this bill'], ['VAT to pay', rs(vatIn(d.sales + t.tot)), '+ Rs. ' + n2(vatIn(t.tot)) + ' from this bill'], ['Gross profit today', rs((d.sales + t.tot) / (1 + RATE.vat) - d.cost - t.cost), '+ ' + rs(t.tot / (1 + RATE.vat) - t.cost) + ' from this bill']]
+    },
+    fleet: {
+      name: 'Sample Transport', no: 'Trip ', sub: 'Lorry 1, Colombo to Kandy and back, 236 km', print: 'Close trip', empty: 'Tap a cost to start the next trip', none: 'No open trip', cart: { 0: 3, 1: 1, 2: 1 },
+      day: { sales: 21400, cost: 0, used: 112, no: 1207 },
+      menu: [['fuel', 'Diesel, 10 L', 'ඩීසල්', 3000, 0, null, 10], ['toll', 'Highway toll', 'අධිවේගී ගාස්තු', 700, 0, null, 0], ['batta', 'Driver batta', 'බටා', 2500, 0, null, 0], ['park', 'Parking', 'රථ ගාල් ගාස්තු', 300, 0, null, 0], ['tyre', 'Tyre repair', 'ටයර්', 1500, 0, null, 0], ['oil', 'Engine oil', 'එන්ජින් ඔයිල්', 4800, 0, null, 0]],
+      books: (d, t) => [['Diesel used today', n0(d.used + t.used) + ' L', t.used ? '+ ' + t.used + ' L, ' + (236 / t.used).toFixed(1) + ' km a litre' : 'No fuel on this trip yet'], ['Trip costs today', rs(d.sales + t.tot), '+ ' + rs(t.tot) + ' from this trip'], ['Cost per km, this trip', 'Rs. ' + n2(t.tot / 236), 'Over 236 km'], ['Left from this trip', rs(28000 - t.tot), 'After Rs. 28,000 freight charge']]
+    },
+    parts: {
+      name: 'Sample Auto Parts', no: 'Bill ', print: 'Print bill', empty: 'Tap a part to start a bill', none: 'No open bill', vat: true, cart: { 0: 1, 5: 1, 1: 1 },
+      day: { sales: 48900, cost: 30300, used: 0, no: 2954 },
+      menu: [['pads', 'Brake pads', 'බ්‍රේක් පෑඩ්', 6800, 4100, 7, 0], ['filter', 'Oil filter', 'ඔයිල් ෆිල්ටර්', 1450, 780, 14, 0], ['batt', 'Battery', 'බැටරිය', 28500, 21000, 5, 0], ['plug', 'Spark plug', 'ස්පාර්ක් ප්ලග්', 950, 520, 32, 0], ['bulb', 'Headlamp bulb', 'හෙඩ්ලයිට් බල්බ්', 1200, 610, 12, 0], ['oil', 'Engine oil, 4 L', 'එන්ජින් ඔයිල්', 9800, 7300, 11, 0]],
+      books: (d, t) => { const low = t.left.filter(x => x[1] < 5); return [['Cash drawer', rs(5000 + d.sales + t.tot), '+ ' + rs(t.tot) + ' from this bill'], ['VAT to pay', rs(vatIn(d.sales + t.tot)), '+ Rs. ' + n2(vatIn(t.tot)) + ' from this bill'], ['Gross profit today', rs((d.sales + t.tot) / (1 + RATE.vat) - d.cost / (1 + RATE.vat) - t.cost / (1 + RATE.vat)), '+ ' + rs((t.tot - t.cost) / (1 + RATE.vat)) + ' from this bill'], ['To reorder', cnt(low.length, 'part', 'parts'), low.length ? low.map(x => x[0] + ', ' + x[1] + ' left').join('; ') : 'Sell a battery and watch']]; }
+    },
+    gym: {
+      name: 'Sample Fitness', no: 'Invoice ', print: 'Print invoice', empty: 'Tap a plan to start an invoice', none: 'No open invoice', cart: { 0: 1, 5: 1 },
+      day: { sales: 23500, cost: 0, used: 0, no: 731, members: 214, inside: 22 },
+      menu: [['g1', 'Monthly', 'මාසික', 5000, 0, null, 0], ['g3', 'Three months', 'මාස තුනක්', 13500, 0, null, 0], ['g12', 'Annual', 'වාර්ෂික', 48000, 0, null, 0], ['stu', 'Student, monthly', 'ශිෂ්‍ය', 3500, 0, null, 0], ['duo', 'Couple, monthly', 'යුවල', 8500, 0, null, 0], ['day1', 'Day pass', 'දිනක්', 800, 0, null, 0]],
+      books: (d, t) => { const day = t.cart[5] || 0, m = t.count - day + (t.cart[4] || 0); return [['Active members', n0(d.members + m), m ? '+ ' + cnt(m, 'member', 'members') + ' on this invoice' : 'No plan on this invoice'], ['Collected today', rs(d.sales + t.tot), '+ ' + rs(t.tot) + ' from this invoice'], ['Checked in today', n0(d.inside + day), day ? '+ ' + cnt(day, 'day pass', 'day passes') : 'Members and day passes'], ['Due this week', rs(27000), '5 members to remind']]; },
+      close: (d, t) => { const day = t.cart[5] || 0; d.members += t.count - day + (t.cart[4] || 0); d.inside += day; }
+    }
+  };
   tools.till = el => {
-    const cart = { 0: 2, 1: 1, 5: 2 }, day = { sales: 10280, cost: 3615, flour: 41.3, no: 418 }, FLOAT = 5000;
-    const stock = menu.map(m => m[6]), books = $('[data-books]');
-    el.innerHTML = `<div class="device"><div class="keys">${menu.map((m, i) => `<button type="button" class="key" data-i="${i}" aria-label="Add ${m[1]}, Rs. ${m[3]}"><svg viewBox="0 0 120 72" aria-hidden="true">${art[m[0]]}</svg><b>${m[1]}</b><span lang="si">${m[2]}</span><em>Rs. ${m[3]} <i></i></em></button>`).join('')}</div>
-      <div class="tbar"><b aria-live="polite"></b><button type="button" class="ghost">Clear</button><button type="button" class="print">Print bill</button></div></div><div class="bill paper"></div>`;
-    const bill = $('.bill', el);
-    const sum = f => Object.entries(cart).reduce((a, [i, q]) => a + q * f(menu[i]), 0);
+    const S = shops[el.dataset.shop || 'bakery'], { menu } = S, cart = { ...S.cart }, day = { ...S.day };
+    const stock = menu.map(m => m[5]), books = $('[data-books]', el.closest('section, .page-hero') || document);
+    el.innerHTML = `<div class="device"><div class="keys">${menu.map((m, i) => `<button type="button" class="key" data-i="${i}" aria-label="Add ${m[1]}, ${rs(m[3])}"><svg viewBox="0 0 120 72" aria-hidden="true">${art[m[0]]}</svg><b>${m[1]}</b><span lang="si">${m[2]}</span><em>${rs(m[3])} <i></i></em></button>`).join('')}</div>
+      <div class="tbar"><b aria-live="polite"></b><button type="button" class="ghost">Clear</button><button type="button" class="print">${S.print}</button></div></div><div class="bill paper"></div>`;
+    const bill = $('.bill', el), sum = f => Object.entries(cart).reduce((a, [i, q]) => a + q * f(menu[i]), 0);
+    const totals = () => ({ tot: sum(m => m[3]), cost: sum(m => m[4]), used: sum(m => m[6]), count: sum(() => 1), cart, left: menu.map((m, i) => [m[1], stock[i] - (cart[i] || 0)]) });
     const draw = last => {
-      const tot = sum(m => m[3]), cost = sum(m => m[5]), flour = sum(m => m[4]), vat = t => t - t / (1 + RATE.vat);
-      $$('.key i', el).forEach((s, i) => { const l = stock[i] - (cart[i] || 0); s.textContent = i == 5 ? '' : l + ' left'; });
-      $('.tbar b', el).textContent = 'Rs. ' + n0(tot);
-      bill.innerHTML = `<strong class="th">Sample Bakery</strong><p class="c">Bill ${day.no}</p><table>${Object.entries(cart).map(([i, q]) => `<tr class="${i == last ? 'fresh' : ''}"><td>${q} × ${menu[i][1]}<small lang="si">${menu[i][2]}</small></td><td class="r">${n0(q * menu[i][3])}</td></tr>`).join('') || '<tr><td class="c">Tap an item to start a bill</td></tr>'}
-        <tr class="sum"><td>VAT included</td><td class="r">${n2(vat(tot))}</td></tr><tr class="big"><td>Total <span lang="si">එකතුව</span></td><td class="r">${n0(tot)}</td></tr></table>`;
-      if (!books) return;
-      const profit = (s, c) => s / (1 + RATE.vat) - c, now = tot ? '+ Rs. ' + n2(vat(tot)) + ' from this bill' : 'No open bill';
-      books.innerHTML = [
-        ['Flour in the store', n2(day.flour - flour) + ' kg', tot ? '− ' + n0(flour * 1000) + ' g, by recipe' : 'No open bill'],
-        ['Cash drawer', 'Rs. ' + n0(FLOAT + day.sales + tot), tot ? '+ Rs. ' + n0(tot) + ' from this bill' : 'No open bill'],
-        ['VAT to pay', 'Rs. ' + n0(vat(day.sales + tot)), now],
-        ['Gross profit today', 'Rs. ' + n0(profit(day.sales + tot, day.cost + cost)), tot ? '+ Rs. ' + n0(profit(tot, cost)) + ' from this bill' : 'No open bill']
-      ].map(b => `<div><dt>${b[0]}</dt><dd class="${last != null ? 'pop' : ''}">${b[1]}</dd><dd>${b[2]}</dd></div>`).join('');
+      const t = totals();
+      $$('.key i', el).forEach((s, i) => { s.textContent = stock[i] == null ? '' : t.left[i][1] + ' left'; });
+      $('.tbar b', el).textContent = rs(t.tot);
+      bill.innerHTML = `<strong class="th">${S.name}</strong><p class="c">${S.no}${day.no}${S.sub ? '<br>' + S.sub : ''}</p><table>${Object.entries(cart).map(([i, q]) => `<tr class="${i == last ? 'fresh' : ''}"><td>${q} × ${menu[i][1]}<small lang="si">${menu[i][2]}</small></td><td class="r">${n0(q * menu[i][3])}</td></tr>`).join('') || `<tr><td class="c">${S.empty}</td></tr>`}
+        ${S.vat ? `<tr class="sum"><td>VAT included</td><td class="r">${n2(vatIn(t.tot))}</td></tr>` : ''}<tr class="big${S.vat ? '' : ' sum'}"><td>Total <span lang="si">එකතුව</span></td><td class="r">${n0(t.tot)}</td></tr></table>`;
+      if (books) books.innerHTML = S.books(day, t).map(b => `<div><dt>${b[0]}</dt><dd class="${last != null ? 'pop' : ''}">${b[1]}</dd><dd>${t.tot ? b[2] : S.none}</dd></div>`).join('');
     };
     el.addEventListener('click', e => {
       const k = e.target.closest('.key');
-      if (k) { const i = +k.dataset.i; if (i !== 5 && stock[i] - (cart[i] || 0) <= 0) return; cart[i] = (cart[i] || 0) + 1; draw(i); }
+      if (k) { const i = +k.dataset.i; if (stock[i] != null && stock[i] - (cart[i] || 0) <= 0) return; cart[i] = (cart[i] || 0) + 1; draw(i); }
       else if (e.target.closest('.ghost')) { for (const i in cart) delete cart[i]; draw(); }
       else if (e.target.closest('.print') && Object.keys(cart).length) {
-        day.sales += sum(m => m[3]); day.cost += sum(m => m[5]); day.flour -= sum(m => m[4]); day.no++;
-        for (const i in cart) { if (i != 5) stock[i] -= cart[i]; delete cart[i]; }
+        const t = totals(); S.close?.(day, t);
+        day.sales += t.tot; day.cost += t.cost; day.used += S === shops.bakery ? -t.used : t.used; day.no++;
+        for (const i in cart) { if (stock[i] != null) stock[i] -= cart[i]; delete cart[i]; }
         draw(); bill.classList.remove('go'); void bill.offsetWidth; bill.classList.add('go');
       }
     });
+    draw();
+  };
+
+  /* ── Fuel check: which vehicle is using too much ── */
+  tools.thirst = el => {
+    const rows = [['Lorry 1', 236, 30, 7.8], ['Lorry 2', 198, 38, 7.6], ['Van 3', 142, 13, 11]], PRICE = 300;
+    const draw = () => {
+      const over = rows.map(r => r[2] - r[1] / r[3]), bad = rows.map((r, i) => [r[0], over[i]]).filter(x => x[1] > 3);
+      el.innerHTML = `<div class="tool-card"><strong class="th">Today's fuel check</strong><p>Tap to change the litres at the pump.</p><table><thead><tr><th>Vehicle</th><th class="wide">Km today</th><th>Litres</th><th>Km a litre</th><th>Normal</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${r[0]}</td><td class="wide">${r[1]}</td><td><span class="step-btns"><button type="button" data-i="${i}" data-d="-1" aria-label="${r[0]}, one litre less">−</button><output>${r[2]}</output><button type="button" data-i="${i}" data-d="1" aria-label="${r[0]}, one litre more">+</button></span></td><td class="${over[i] > 3 ? 'bad' : 'ok'}">${(r[1] / r[2]).toFixed(1)}</td><td>${r[3].toFixed(1)}</td></tr>`).join('')}</tbody></table><p class="verdict">${bad.length ? bad.map(b => `<b>${b[0]} used ${n0(b[1])} litres too many.</b> That is ${rs(Math.round(b[1]) * PRICE)} today.`).join(' ') : '<b>Every vehicle is normal today.</b>'}</p></div>`;
+    };
+    el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const { i, d } = b.dataset; rows[i][2] = Math.max(1, rows[i][2] + +d); draw(); $(`button[data-i="${i}"][data-d="${d}"]`, el).focus({ preventScroll: true }); });
+    draw();
+  };
+
+  /* ── Part finder: vehicle + part → stock in every branch, and what else fits ── */
+  tools.finder = el => {
+    const cars = ['Toyota Axio', 'Suzuki Alto', 'Bajaj three-wheeler', 'Isuzu Elf lorry'], kinds = ['Brake pads', 'Oil filter', 'Air filter', 'Clutch plate'], base = [6800, 1450, 2600, 14500], size = [1, .8, .45, 1.7];
+    const stock = [[[6, 2, 4], [0, 3, 1], [9, 5, 0], [2, 0, 1]], [[4, 6, 2], [12, 8, 5], [0, 2, 0], [1, 1, 3]], [[18, 9, 12], [24, 10, 16], [7, 0, 5], [0, 4, 2]], [[0, 1, 3], [5, 2, 0], [3, 3, 1], [1, 0, 0]]];
+    el.innerHTML = `<div class="tool-card"><strong class="th">Find the part</strong><p>Choose a vehicle and a part, as your counter staff would.</p><div class="ctrl two"><label class="field" for="pv">Vehicle<select id="pv">${cars.map((c, i) => `<option value="${i}">${c}</option>`).join('')}</select></label><label class="field" for="pk">Part<select id="pk">${kinds.map((c, i) => `<option value="${i}">${c}</option>`).join('')}</select></label></div><div class="hit"></div><p class="verdict" aria-live="polite"></p></div>`;
+    const draw = () => {
+      const v = +$('#pv', el).value, k = +$('#pk', el).value, s = stock[v][k], alt = s.map((x, i) => (x * 2 + i + k + 1) % 7), price = Math.round(base[k] * size[v] / 50) * 50, ap = Math.round(price * .64 / 50) * 50, code = ['BP', 'OF', 'AF', 'CP'][k] + '-' + (1040 + v * 100 + k * 7);
+      const row = (n, c, p, q) => `<tr><td>${n}<small>${c}</small></td>${q.map(x => `<td class="${x ? '' : 'bad'}">${x}</td>`).join('')}<td><b>${n0(p)}</b></td></tr>`;
+      $('.hit', el).innerHTML = `<table><thead><tr><th>Fits the ${cars[v]}</th><th>Here</th><th>Kandy</th><th>Galle</th><th>Rs.</th></tr></thead><tbody>${row('Genuine', code + ', shelf ' + 'ABCD'[k] + (v * 6 + 4), price, s)}${row('Alternative', code + 'A, shelf ' + 'ABCD'[k] + (v * 6 + 5), ap, alt)}</tbody></table>`;
+      const b = s[1] >= s[2] ? 1 : 2;
+      $('.verdict', el).innerHTML = s[0] ? `<b>${cnt(s[0], 'genuine piece', 'genuine pieces')} on the shelf.</b> Bill it, or offer the alternative at ${rs(ap)}.` : `<b>None here, but ${['', 'Kandy', 'Galle'][b]} has ${s[b]}.</b> ${alt[0] ? 'Transfer it, or sell the alternative now.' : 'Raise the transfer before the customer leaves.'}`;
+    };
+    el.addEventListener('change', draw); draw();
+  };
+
+  /* ── Gym check-in ── */
+  tools.gate = el => {
+    const m = [['Nimali', 'Monthly', 18, '#c8322b', '#8a5a3b'], ['Kasun', 'Annual', 141, '#0b7f8f', '#6e452c'], ['Dinesh', 'Monthly', -3, '#eda63b', '#7a4a2e'], ['Fathima', 'Student', 2, '#093655', '#a06a45']]; let inside = 31, taken = 0, at = 0; const seen = new Set([0]);
+    const face = x => `<svg viewBox="0 0 80 80" aria-hidden="true"><rect width="80" height="80" fill="#dff3f4"/><path d="M12 80Q14 56 40 56T68 80Z" fill="${x[3]}"/><rect x="34" y="46" width="12" height="14" fill="${x[4]}"/><circle cx="40" cy="36" r="17" fill="${x[4]}"/><path d="${x[0] === 'Fathima' ? 'M20 60Q14 14 40 14T60 60Q54 58 55 38Q52 24 40 24T25 38Q26 58 20 60Z' : x[0] === 'Nimali' ? 'M21 52Q14 14 40 15T59 52L55 40Q56 28 42 27Q28 28 25 40Z' : 'M22 34Q20 16 40 16T58 34Q50 24 38 26Q26 27 22 34Z'}" fill="${x[0] === 'Fathima' ? '#0b7f8f' : '#1d1512'}"/></svg>`;
+    const draw = () => {
+      const x = m[at], ok = x[2] >= 0;
+      el.innerHTML = `<div class="tool-card"><strong class="th">At the front desk</strong><p>Tap a member as they walk in.</p><div class="faces">${m.map((y, i) => `<button type="button" data-i="${i}" aria-pressed="${i === at}">${face(y)}<b>${y[0]}</b><span>${y[1]}</span></button>`).join('')}</div><div class="verdict ${ok ? '' : 'stop'}" role="status">${ok ? `<b>Welcome, ${x[0]}.</b> Checked in. ${x[2] < 7 ? 'The plan ends in ' + cnt(x[2], 'day', 'days') + ', so a reminder is due.' : x[2] + ' days left on the plan.'}` : `<b>${x[0]}'s plan ended ${-x[2]} days ago.</b> Your staff see it before the workout starts.<br><button type="button" class="renew">Take Rs. 5,000 and renew</button>`}</div><div class="two-nums"><p><b>${inside}</b> inside now</p><p><b>${rs(taken)}</b> collected just now</p></div></div>`;
+    };
+    el.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.className === 'renew') { m[at][2] = 30; taken += 5000; if (!seen.has(at)) { seen.add(at); inside++; } }
+      else { at = +b.dataset.i; if (m[at][2] >= 0 && !seen.has(at)) { seen.add(at); inside++; } }
+      draw(); $(`[data-i="${at}"]`, el).focus({ preventScroll: true });
+    });
+    draw();
+  };
+
+  /* ── Gym renewals ── */
+  tools.renew = el => {
+    const m = [['Fathima', 'Student', 'Thursday', 3500], ['Ruwan', 'Monthly', 'Friday', 5000], ['Ishara', 'Monthly', 'Friday', 5000], ['Pradeep', 'Monthly', 'Saturday', 5000], ['Sanduni and Amal', 'Couple', 'Sunday', 8500]], sent = new Set([0]);
+    const draw = () => {
+      const left = m.reduce((a, x, i) => a + (sent.has(i) ? 0 : x[3]), 0), all = m.reduce((a, x) => a + x[3], 0);
+      el.innerHTML = `<div class="tool-card"><strong class="th">Plans ending this week</strong><p>${rs(all)} in renewals. Tap to send a reminder.</p><table><thead><tr><th>Member</th><th class="wide">Plan</th><th>Ends</th><th>Rs.</th><th>Reminder</th></tr></thead><tbody>${m.map((x, i) => `<tr><td>${x[0]}</td><td class="wide">${x[1]}</td><td>${x[2]}</td><td>${n0(x[3])}</td><td>${sent.has(i) ? '<span class="ok">Sent</span>' : `<button type="button" class="send" data-i="${i}" aria-label="Send ${x[0]} a reminder">Send</button>`}</td></tr>`).join('')}</tbody></table><p class="verdict" aria-live="polite" tabindex="-1">${left ? `<b>${rs(left)} still to chase.</b> Or let the reminders go out on their own.` : '<b>Everyone has been reminded.</b> You did not make one phone call.'}</p></div>`;
+    };
+    el.addEventListener('click', e => { const b = e.target.closest('.send'); if (!b) return; sent.add(+b.dataset.i); draw(); ($('.send', el) || $('.verdict', el)).focus({ preventScroll: true }); });
     draw();
   };
 
@@ -107,8 +192,9 @@
 
   /* ── W-Tally: opening + production − sales − wastage = expected closing ── */
   tools.tally = el => {
-    const rows = [['Fish bun', 12, 120, 104, 3, 25], ['Kimbula banis', 8, 90, 81, 2, 11], ['Fish roll', 15, 100, 92, 4, 19], ['Butter cake', 6, 40, 33, 1, 12]];
-    el.innerHTML = `<div class="tool-card"><strong class="th">W-Tally, tonight's count</strong><p>Change the counted figure to see what goes missing.</p><table><thead><tr><th>Item</th><th class="wide">Open</th><th class="wide">Made</th><th class="wide">Sold</th><th class="wide">Waste</th><th>Expected</th><th>Counted</th><th>Diff</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${r[0]}</td>${r.slice(1, 5).map(x => `<td class="wide">${x}</td>`).join('')}<td>${r[1] + r[2] - r[3] - r[4]}</td><td><input type="number" id="tc${i}" inputmode="numeric" min="0" max="999" value="${r[5]}" aria-label="Counted ${r[0]}"></td><td></td></tr>`).join('')}</tbody></table><p class="verdict" aria-live="polite"></p></div>`;
+    const shop = el.dataset.set === 'parts', short0 = shop ? 'Missing tonight:' : 'Short tonight:', end = shop ? 'You find out today, not at the yearly count.' : 'The owner sees it before the shutters close.';
+    const rows = shop ? [['Brake pads', 9, 20, 7, 1, 21], ['Battery', 5, 4, 3, 0, 5], ['Oil filter', 14, 50, 22, 0, 42], ['Spark plug', 32, 0, 12, 0, 20]] : [['Fish bun', 12, 120, 104, 3, 25], ['Kimbula banis', 8, 90, 81, 2, 11], ['Fish roll', 15, 100, 92, 4, 19], ['Butter cake', 6, 40, 33, 1, 12]];
+    el.innerHTML = `<div class="tool-card"><strong class="th">${shop ? "Tonight's shelf count" : "W-Tally, tonight's count"}</strong><p>Change the counted figure to see what goes missing.</p><table><thead><tr><th>Item</th><th class="wide">Open</th><th class="wide">${shop ? "In" : "Made"}</th><th class="wide">Sold</th><th class="wide">${shop ? "Damaged" : "Waste"}</th><th>Expected</th><th>Counted</th><th>Diff</th></tr></thead><tbody>${rows.map((r, i) => `<tr><td>${r[0]}</td>${r.slice(1, 5).map(x => `<td class="wide">${x}</td>`).join('')}<td>${r[1] + r[2] - r[3] - r[4]}</td><td><input type="number" id="tc${shop ? "p" : ""}${i}" inputmode="numeric" min="0" max="999" value="${r[5]}" aria-label="Counted ${r[0]}"></td><td></td></tr>`).join('')}</tbody></table><p class="verdict" aria-live="polite"></p></div>`;
     const draw = () => {
       const short = [];
       $$('tbody tr', el).forEach((tr, i) => {
@@ -116,7 +202,7 @@
         c.textContent = d > 0 ? '+' + d : d < 0 ? '−' + -d : '0'; c.className = d < 0 ? 'bad' : 'ok';
         if (d < 0) short.push(-d + ' ' + r[0].toLowerCase());
       });
-      $('.verdict', el).innerHTML = short.length ? '<b>Short tonight:</b> ' + short.join(', ') + '. The owner sees it before the shutters close.' : '<b>Everything balances.</b> Nothing to chase tonight.';
+      $('.verdict', el).innerHTML = short.length ? `<b>${short0}</b> ${short.join(', ')}. ${end}` : '<b>Everything balances.</b> Nothing to chase tonight.';
     };
     el.addEventListener('input', draw); draw();
   };
