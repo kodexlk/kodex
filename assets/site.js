@@ -26,7 +26,7 @@
   document.addEventListener('click', closeDrops);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrops(); if (mnav?.classList.contains('open')) { setMenu(false); burger.focus(); } } });
 
-  // Contact form: FormSubmit first, the visitor's own mail app if that fails
+  // Contact form: FormSubmit first. If it fails or takes over 12 seconds, offer the same message by WhatsApp or email.
   const form = $('#kodex-contact-form');
   if (form) {
     const status = $('.form-status', form), btn = $('.c-submit', form);
@@ -39,16 +39,17 @@
       btn.disabled = true; status.textContent = 'Sending your message…';
       try {
         d.append('_subject', 'Kodex website enquiry'); d.append('_captcha', 'false'); d.append('_template', 'table');
-        const res = await fetch('https://formsubmit.co/ajax/accounts@kodex.lk', { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+        const res = await fetch('https://formsubmit.co/ajax/accounts@kodex.lk', { method: 'POST', body: d, headers: { Accept: 'application/json' }, signal: AbortSignal.timeout?.(12000) });
         const out = await res.json().catch(() => ({}));
         if (!res.ok || String(out.success) === 'false') throw new Error('send failed');
         form.reset();
         status.textContent = 'Message sent. We reply within one business day.';
       } catch (err) {
-        const line = (k, l) => l + ': ' + (d.get(k) || '') + '\n';
-        const body = line('name', 'Name') + line('company', 'Company') + line('phone', 'Phone') + line('country', 'Country') + line('interest', 'Interest') + '\n' + (d.get('message') || '');
-        status.textContent = 'That did not send. We have opened your email app with the message filled in, or WhatsApp us on +94 76 861 1160.';
-        location.href = 'mailto:accounts@kodex.lk?subject=' + encodeURIComponent('Kodex enquiry: ' + (d.get('interest') || 'general')) + '&body=' + encodeURIComponent(body);
+        const line = (k, l) => d.get(k) ? l + ': ' + d.get(k) + '\n' : '', pick = form.interest.selectedOptions[0].text;
+        const body = 'Hi Kodex,\n' + line('name', 'Name') + line('company', 'Company') + line('email', 'Email') + line('phone', 'Phone') + line('country', 'Country') + 'Interested in: ' + pick + '\n' + (d.get('message') ? '\n' + d.get('message') : '');
+        const link = (text, href) => { const a = document.createElement('a'); a.textContent = text; a.href = href; return a; };
+        const wa = link('Send on WhatsApp', 'https://wa.me/94768611160?text=' + encodeURIComponent(body)); wa.target = '_blank'; wa.rel = 'noopener';
+        status.replaceChildren('Our form is not responding, but your message is ready. Send it one of these ways:', wa, link('Send by email', 'mailto:accounts@kodex.lk?subject=' + encodeURIComponent('Kodex enquiry: ' + pick) + '&body=' + encodeURIComponent(body)));
       }
       btn.disabled = false;
     });

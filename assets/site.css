@@ -322,3 +322,4 @@ input[type=range]{width:100%;height:30px;accent-color:var(--navy)}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media print{header,.wa-float,.cta-band,footer nav{display:none}}
+.form-status a{display:flex;width:fit-content;align-items:center;min-height:48px;margin-top:12px;padding:8px 20px;border-radius:6px;background:var(--aqua);color:var(--deep);font-weight:600}
